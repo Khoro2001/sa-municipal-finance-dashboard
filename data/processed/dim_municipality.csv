@@ -1,0 +1,293 @@
+demarcation_code,municipality_name,municipality_long_name,province,province_code,category,miif_category,website,population,category_name
+BUF,Buffalo City,"Buffalo City, Eastern Cape",Eastern Cape,EC,A,A,http://Www.Buffalocity.Gov.Za,975255,Metropolitan
+CPT,Cape Town,"Cape Town, Western Cape",Western Cape,WC,A,A,http://www.capetown.gov.za,4772846,Metropolitan
+DC1,West Coast,"West Coast, Western Cape",Western Cape,WC,C,C1,http://www.westcoastdm.co.za,497394,District
+DC10,Sarah Baartman,"Sarah Baartman, Eastern Cape",Eastern Cape,EC,C,C1,http://www.sbdm.co.za,533253,District
+DC12,Amathole,"Amathole, Eastern Cape",Eastern Cape,EC,C,C2,http://www.amathole.gov.za,871601,District
+DC13,Chris Hani,"Chris Hani, Eastern Cape",Eastern Cape,EC,C,C2,http://Www.Chrishanidm.Gov.Za,828387,District
+DC14,Joe Gqabi,"Joe Gqabi, Eastern Cape",Eastern Cape,EC,C,C2,http://www.jgdm.gov.za,393048,District
+DC15,O R Tambo,"O R Tambo, Eastern Cape",Eastern Cape,EC,C,C2,http://Www.Ortambodm.Org.Za,1501702,District
+DC16,Xhariep,"Xhariep, Free State",Free State,FS,C,C1,http://www.xhariep.fs.gov.za,131901,District
+DC18,Lejweleputswa,"Lejweleputswa, Free State",Free State,FS,C,C1,http://www.lejwe.co.za,679746,District
+DC19,Thabo Mofutsanyana,"Thabo Mofutsanyana, Free State",Free State,FS,C,C1,http://www.thabomofutsanyanadm.co.za,831421,District
+DC2,Cape Winelands DM,"Cape Winelands DM, Western Cape",Western Cape,WC,C,C1,http://www.capewinelands.gov.za,862703,District
+DC20,Fezile Dabi,"Fezile Dabi, Free State",Free State,FS,C,C1,http://www.feziledabi.gov.za,509912,District
+DC21,Ugu,"Ugu, Kwazulu-Natal",Kwazulu-Natal,KZ,C,C2,http://www.ugu.org.za,773402,District
+DC22,uMgungundlovu,"uMgungundlovu, Kwazulu-Natal",Kwazulu-Natal,KZ,C,C2,http://www.umdm.gov.za,1235715,District
+DC23,Uthukela,"Uthukela, Kwazulu-Natal",Kwazulu-Natal,KZ,C,C2,http://www.uthukela.gov.za,789092,District
+DC24,Umzinyathi,"Umzinyathi, Kwazulu-Natal",Kwazulu-Natal,KZ,C,C2,http://www.umzinyathi.gov.za,649261,District
+DC25,Amajuba,"Amajuba, Kwazulu-Natal",Kwazulu-Natal,KZ,C,C2,http://www.amajuba.gov.za,687408,District
+DC26,Zululand,"Zululand, Kwazulu-Natal",Kwazulu-Natal,KZ,C,C2,http://www.Zululand.org.za,942794,District
+DC27,Umkhanyakude,"Umkhanyakude, Kwazulu-Natal",Kwazulu-Natal,KZ,C,C2,http://www.ukdm.gov.za,738437,District
+DC28,King Cetshwayo,"King Cetshwayo, Kwazulu-Natal",Kwazulu-Natal,KZ,C,C2,http://www.kingcetshwayo.gov.za,1021344,District
+DC29,iLembe,"iLembe, Kwazulu-Natal",Kwazulu-Natal,KZ,C,C2,http://www.ilembe.gov.za,782661,District
+DC3,Overberg,"Overberg, Western Cape",Western Cape,WC,C,C1,http://Www.Odm.Org.Za,359446,District
+DC30,Gert Sibande,"Gert Sibande, Mpumalanga",Mpumalanga,MP,C,C1,http://www.gsibande.gov.za,1283459,District
+DC31,Nkangala,"Nkangala, Mpumalanga",Mpumalanga,MP,C,C1,http://www.nkangaladm.gov.za,1588968,District
+DC32,Ehlanzeni,"Ehlanzeni, Mpumalanga",Mpumalanga,MP,C,C1,http://www.ehlanzeni.co.za,2270897,District
+DC33,Mopani,"Mopani, Limpopo",Limpopo,LP,C,C2,http://www.mopani.gov.za,1372873,District
+DC34,Vhembe,"Vhembe, Limpopo",Limpopo,LP,C,C2,http://www.vhembe.gov.za,1653077,District
+DC35,Capricorn,"Capricorn, Limpopo",Limpopo,LP,C,C2,http://www.cdm.org.za,1447103,District
+DC36,Waterberg,"Waterberg, Limpopo",Limpopo,LP,C,C1,http://www.waterberg.gov.za,762862,District
+DC37,Bojanala Platinum,"Bojanala Platinum, North West",North West,NW,C,C1,http://www.bojanala.gov.za,1624428,District
+DC38,Ngaka Modiri Molema,"Ngaka Modiri Molema, North West",North West,NW,C,C2,http://www.nmmdm.gov.za,937723,District
+DC39,Dr Ruth Segomotsi Mompati,"Dr Ruth Segomotsi Mompati, North West",North West,NW,C,C2,http://www.rsmompatidm.gov.za,508192,District
+DC4,Garden Route,"Garden Route, Western Cape",Western Cape,WC,C,C1,http://www.gardenroute.gov.za,838457,District
+DC40,Dr Kenneth Kaunda,"Dr Kenneth Kaunda, North West",North West,NW,C,C1,http://www.kaundadistrict.gov.za,734203,District
+DC42,Sedibeng,"Sedibeng, Gauteng",Gauteng,GT,C,C1,http://www.sedibeng.gov.za,1190688,District
+DC43,Harry Gwala,"Harry Gwala, Kwazulu-Natal",Kwazulu-Natal,KZ,C,C2,http://www.harrygwaladm.gov.za,563893,District
+DC44,Alfred Nzo,"Alfred Nzo, Eastern Cape",Eastern Cape,EC,C,C2,http://www.andm.gov.za/site/,936462,District
+DC45,John Taolo Gaetsewe,"John Taolo Gaetsewe, Northern Cape",Northern Cape,NC,C,C1,http://www.taologaetsewe.gov.za,272454,District
+DC47,Sekhukhune,"Sekhukhune, Limpopo",Limpopo,LP,C,C2,http://Www.Sekhukhune.Gov.Za,1336805,District
+DC48,West Rand,"West Rand, Gauteng",Gauteng,GT,C,C1,http://www.wrdm.gov.za,998465,District
+DC5,Central Karoo,"Central Karoo, Western Cape",Western Cape,WC,C,C1,http://www.skdm.co.za,102173,District
+DC6,Namakwa,"Namakwa, Northern Cape",Northern Cape,NC,C,C1,http://www.namakwa-dm.gov.za,148935,District
+DC7,Pixley Ka Seme (NC),"Pixley Ka Seme (NC), Northern Cape",Northern Cape,NC,C,C1,http://www.pksdm.gov.za,216589,District
+DC8,Z F Mgcawu,"Z F Mgcawu, Northern Cape",Northern Cape,NC,C,C1,http://www.zfm-dm.gov.za,283624,District
+DC9,Frances Baard,"Frances Baard, Northern Cape",Northern Cape,NC,C,C1,http://www.francesbaard.gov.za,434343,District
+EC101,Dr Beyers Naude,"Dr Beyers Naude, Eastern Cape",Eastern Cape,EC,B,B3,http://www.bnlm.gov.za,101001,Local
+EC102,Blue Crane Route,"Blue Crane Route, Eastern Cape",Eastern Cape,EC,B,B3,http://www.bcrm.gov.za,49883,Local
+EC103,Ikwezi,"Ikwezi, Eastern Cape",Eastern Cape,EC,B,B3,http://www.ikwezimunicipality.co.za,10537,Local
+EC104,Makana,"Makana, Eastern Cape",Eastern Cape,EC,B,B2,http://www.makana.gov.za,97815,Local
+EC105,Ndlambe,"Ndlambe, Eastern Cape",Eastern Cape,EC,B,B3,http://www.ndlambe.co.za,87797,Local
+EC106,Sundays River Valley,"Sundays River Valley, Eastern Cape",Eastern Cape,EC,B,B3,http://www.srvm.co.za,53256,Local
+EC107,Baviaans,"Baviaans, Eastern Cape",Eastern Cape,EC,B,B3,http://www.baviaans.co.za,17761,Local
+EC108,Kouga,"Kouga, Eastern Cape",Eastern Cape,EC,B,B3,http://www.kouga.gov.za,107014,Local
+EC109,Kou-Kamma,"Kou-Kamma, Eastern Cape",Eastern Cape,EC,B,B3,http://koukamma@koukamma.gov.za,36487,Local
+EC121,Mbhashe,"Mbhashe, Eastern Cape",Eastern Cape,EC,B,B4,http://www.mbhashemun.gov.za,240020,Local
+EC122,Mnquma,"Mnquma, Eastern Cape",Eastern Cape,EC,B,B4,http://www.mnquma.gov.za,232993,Local
+EC123,Great Kei,"Great Kei, Eastern Cape",Eastern Cape,EC,B,B3,http://www.greatkeilm.gov.za,35990,Local
+EC124,Amahlathi,"Amahlathi, Eastern Cape",Eastern Cape,EC,B,B3,http://www.amahlathi.gov.za,115703,Local
+EC126,Ngqushwa,"Ngqushwa, Eastern Cape",Eastern Cape,EC,B,B4,http://www.ngqushwamun.gov.za,68300,Local
+EC127,Nkonkobe,"Nkonkobe, Eastern Cape",Eastern Cape,EC,B,B3,http://www.nkonkobe.co.za,127115,Local
+EC128,Nxuba,"Nxuba, Eastern Cape",Eastern Cape,EC,B,B3,http://www.nxuba.co.za,24264,Local
+EC129,Raymond Mhlaba,"Raymond Mhlaba, Eastern Cape",Eastern Cape,EC,B,B3,http://www.raymondmhlaba.gov.za,178594,Local
+EC131,Inxuba Yethemba,"Inxuba Yethemba, Eastern Cape",Eastern Cape,EC,B,B3,http://www.inxubayethemba.com,77578,Local
+EC132,Tsolwana,"Tsolwana, Eastern Cape",Eastern Cape,EC,B,B3,http://www.tsolwana.co.za,33281,Local
+EC133,Inkwanca,"Inkwanca, Eastern Cape",Eastern Cape,EC,B,B3,http://www.ecprov.gov.za/Inkwancalm,21971,Local
+EC134,Lukanji,"Lukanji, Eastern Cape",Eastern Cape,EC,B,B2,http://www.lukhanji.co.za,190723,Local
+EC135,Vuyisile Mini,"Vuyisile Mini, Eastern Cape",Eastern Cape,EC,B,B4,http://Www.Intsikayethu.Gov.Za,128101,Local
+EC136,Emalahleni (EC),"Emalahleni (EC), Eastern Cape",Eastern Cape,EC,B,B4,http://www.emalahlenilm.gov.za,128873,Local
+EC137,Dr. A.B. Xuma,"Dr. A.B. Xuma, Eastern Cape",Eastern Cape,EC,B,B4,http://,132799,Local
+EC138,Sakhisizwe,"Sakhisizwe, Eastern Cape",Eastern Cape,EC,B,B3,http://www.sakhisizwe.gov.za,63981,Local
+EC139,Enoch Mgijima,"Enoch Mgijima, Eastern Cape",Eastern Cape,EC,B,B2,http://www.enochmgijima.gov.za,297055,Local
+EC141,Elundini,"Elundini, Eastern Cape",Eastern Cape,EC,B,B4,http://www.elundini.gov.za,141762,Local
+EC142,Senqu,"Senqu, Eastern Cape",Eastern Cape,EC,B,B4,http://www.senqu.gov.za,147073,Local
+EC143,Maletswai,"Maletswai, Eastern Cape",Eastern Cape,EC,B,B3,http://www.maletswai.gov.za,43800,Local
+EC144,Gariep,"Gariep, Eastern Cape",Eastern Cape,EC,B,B3,http://www.gariep.gov.za,33677,Local
+EC145,Walter Sisulu,"Walter Sisulu, Eastern Cape",Eastern Cape,EC,B,B3,http://www.wslm.gov.za,104213,Local
+EC153,Ngquza Hills,"Ngquza Hills, Eastern Cape",Eastern Cape,EC,B,B4,http://www.ihlm.gov.za,354573,Local
+EC154,Port St Johns,"Port St Johns, Eastern Cape",Eastern Cape,EC,B,B4,http://www.psjlm.co.za,179325,Local
+EC155,Nyandeni,"Nyandeni, Eastern Cape",Eastern Cape,EC,B,B4,http://www.nyandenilm.gov.za,304856,Local
+EC156,Kumkani Mhlontlo,"Kumkani Mhlontlo, Eastern Cape",Eastern Cape,EC,B,B4,http://Www.Mhlontlolm.Gov.Za,186391,Local
+EC157,King Sabata Dalindyebo,"King Sabata Dalindyebo, Eastern Cape",Eastern Cape,EC,B,B2,http://www.ksd.org.za,476558,Local
+EC441,Matatiele,"Matatiele, Eastern Cape",Eastern Cape,EC,B,B3,http://www.matatiele.gov.za,225562,Local
+EC442,Umzimvubu,"Umzimvubu, Eastern Cape",Eastern Cape,EC,B,B4,http://www.umzimvubu.org.za,214477,Local
+EC443,Winnie Madikizela-Mandela,"Winnie Madikizela-Mandela, Eastern Cape",Eastern Cape,EC,B,B4,http://Www.Mbizana.Gov.Za,350000,Local
+EC444,Ntabankulu,"Ntabankulu, Eastern Cape",Eastern Cape,EC,B,B4,http://www.ntabankulu.gov.za,146423,Local
+EKU,City of Ekurhuleni,"City of Ekurhuleni, Gauteng",Gauteng,GT,A,A,http://Www.Ekurhuleni.Gov.Za,4066691,Metropolitan
+ETH,eThekwini,"eThekwini, Kwazulu-Natal",Kwazulu-Natal,KZ,A,A,http://www.Durban.Gov.Za,4239901,Metropolitan
+FS161,Letsemeng,"Letsemeng, Free State",Free State,FS,B,B3,http://www.letsemeng.gov.za,43101,Local
+FS162,Kopanong,"Kopanong, Free State",Free State,FS,B,B3,http://www.kopanong.gov.za,51832,Local
+FS163,Mohokare,"Mohokare, Free State",Free State,FS,B,B3,http://www.mohokare.gov.za,36968,Local
+FS164,Naledi,"Naledi, Free State",Free State,FS,B,B3,,24314,Local
+FS181,Masilonyana,"Masilonyana, Free State",Free State,FS,B,B3,http://www.masilonyana.local.gov.za,63800,Local
+FS182,Tokologo,"Tokologo, Free State",Free State,FS,B,B3,http://http://tokologo.org.za/,29455,Local
+FS183,Tswelopele,"Tswelopele, Free State",Free State,FS,B,B3,http://www.tswelopele.gov.za,56896,Local
+FS184,Matjhabeng,"Matjhabeng, Free State",Free State,FS,B,B1,http://www.matjhabeng.fs.gov.za,439034,Local
+FS185,Nala,"Nala, Free State",Free State,FS,B,B3,http://www.nala.org.za,90561,Local
+FS191,Setsoto,"Setsoto, Free State",Free State,FS,B,B3,http://www.setsoto.gov.za,127918,Local
+FS192,Dihlabeng,"Dihlabeng, Free State",Free State,FS,B,B2,http://www.dihlabeng.co.za,130434,Local
+FS193,Nketoana,"Nketoana, Free State",Free State,FS,B,B3,http://www.nketoanafs.gov.za,66488,Local
+FS194,Maluti-a-Phofung,"Maluti-a-Phofung, Free State",Free State,FS,B,B3,http://www.map.gov.za,398459,Local
+FS195,Phumelela,"Phumelela, Free State",Free State,FS,B,B3,http://www.phumelelamun.co.za,52224,Local
+FS196,Mantsopa,"Mantsopa, Free State",Free State,FS,B,B3,http://www.mantsopa.fs.gov.za,55897,Local
+FS201,Moqhaka,"Moqhaka, Free State",Free State,FS,B,B2,http://www.moqhaka.gov.za,155410,Local
+FS203,Ngwathe,"Ngwathe, Free State",Free State,FS,B,B3,http://www.ngwathe.fs.gov.za,134962,Local
+FS204,Metsimaholo,"Metsimaholo, Free State",Free State,FS,B,B2,http://www.metsimaholo.gov.za,158391,Local
+FS205,Mafube,"Mafube, Free State",Free State,FS,B,B3,http://www.mafubemunicipality.gov.za,61150,Local
+GT421,Emfuleni,"Emfuleni, Gauteng",Gauteng,GT,B,B1,http://www.emfuleni.gov.za,945650,Local
+GT422,Midvaal,"Midvaal, Gauteng",Gauteng,GT,B,B2,http://www.midvaal.gov.za,112254,Local
+GT423,Lesedi,"Lesedi, Gauteng",Gauteng,GT,B,B3,http://https://lesedi-lm.gauteng.gov.za/pages/index.aspx,132783,Local
+GT481,Mogale City,"Mogale City, Gauteng",Gauteng,GT,B,B1,http://www.mogalecity.gov.za,438216,Local
+GT482,Randfontein,"Randfontein, Gauteng",Gauteng,GT,B,B2,http://www.randfontein.org.za,149286,Local
+GT483,Westonaria,"Westonaria, Gauteng",Gauteng,GT,B,B2,http://www.westonaria.gov.za,111767,Local
+GT484,Merafong City,"Merafong City, Gauteng",Gauteng,GT,B,B2,http://Www.Merafong.Co.Za,225476,Local
+GT485,Rand West City,"Rand West City, Gauteng",Gauteng,GT,B,B2,http://www.randwestcity.gov.za,334773,Local
+JHB,City of Johannesburg,"City of Johannesburg, Gauteng",Gauteng,GT,A,A,http://Www.Joburg.Org.Za,4803262,Metropolitan
+KZN211,Vulamehlo,"Vulamehlo, KwaZulu-Natal",KwaZulu-Natal,KZN,B,B4,http://www.vulamehlo.org.za,77403,Local
+KZN212,Umdoni,"Umdoni, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B2,http://www.umdoni.gov.za,156443,Local
+KZN213,Umzumbe,"Umzumbe, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.umzumbe.gov.za,139045,Local
+KZN214,uMuziwabantu,"uMuziwabantu, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.umuziwabantu.gov.za,115780,Local
+KZN215,Ezingoleni,"Ezingoleni, KwaZulu-Natal",KwaZulu-Natal,KZN,B,B4,http://www.ezingoleni.gov.za,52540,Local
+KZN216,Ray Nkonyeni,"Ray Nkonyeni, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B2,http://http://rnm.gov.za/,362134,Local
+KZN221,uMshwathi,"uMshwathi, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.umshwathi.gov.za,118478,Local
+KZN222,uMngeni,"uMngeni, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B2,http://www.umngeni.gov.za,105069,Local
+KZN223,Mpofana,"Mpofana, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.mpofana.gov.za,33382,Local
+KZN224,Impendle,"Impendle, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.impendle.gov.za,36648,Local
+KZN225,Msunduzi,"Msunduzi, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B1,http://www.msunduzi.gov.za,817725,Local
+KZN226,Mkhambathini,"Mkhambathini, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.mkhambathini.gov.za,61660,Local
+KZN227,Richmond,"Richmond, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.richmond.gov.za,62754,Local
+KZN232,Emnambithi/Ladysmith,"Emnambithi/Ladysmith, KwaZulu-Natal",KwaZulu-Natal,KZN,B,B2,http://www.ladysmith.co.za,237437,Local
+KZN233,Indaka,"Indaka, KwaZulu-Natal",KwaZulu-Natal,KZN,B,B4,http://034 261 2035,103116,Local
+KZN234,Umtshezi,"Umtshezi, KwaZulu-Natal",KwaZulu-Natal,KZN,B,B3,http://www.umtshezi.co.za,83153,Local
+KZN235,Okhahlamba,"Okhahlamba, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.okhahlamba.gov.za,143132,Local
+KZN236,Imbabazane,"Imbabazane, KwaZulu-Natal",KwaZulu-Natal,KZN,B,B4,http://www.imbabazane.org.za,113073,Local
+KZN237,Inkosi Langalibalele,"Inkosi Langalibalele, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.ilm.gov.za,230924,Local
+KZN238,Alfred Duma,"Alfred Duma, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B2,http://www.alfredduma.gov.za,415036,Local
+KZN241,Endumeni,"Endumeni, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.endumeni.gov.za,100085,Local
+KZN242,Nquthu,"Nquthu, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.nquthu.gov.za,201133,Local
+KZN244,Msinga,"Msinga, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.umsinga.gov.za,206001,Local
+KZN245,Umvoti,"Umvoti, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.umvoti.gov.za,142042,Local
+KZN252,Newcastle,"Newcastle, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B1,http://www.newcastle.gov.za,507710,Local
+KZN253,Emadlangeni,"Emadlangeni, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://Www.Emadlangeni.Gov.Za,36948,Local
+KZN254,Dannhauser,"Dannhauser, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.dannhauser.gov.za,142750,Local
+KZN261,eDumbe,"eDumbe, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.edumbe.gov.za,96735,Local
+KZN262,uPhongolo,"uPhongolo, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.uphongolo.gov.za,151541,Local
+KZN263,Abaqulusi,"Abaqulusi, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.abaqulusi.gov.za,247263,Local
+KZN265,Nongoma,"Nongoma, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.nongoma.org.za,225278,Local
+KZN266,Ulundi,"Ulundi, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.ulundi.gov.za,221977,Local
+KZN271,Umhlabuyalingana,"Umhlabuyalingana, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.umhlabuyalingana.gov.za,191660,Local
+KZN272,Jozini,"Jozini, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.jozini.gov.za,199153,Local
+KZN273,The Big 5 False Bay,"The Big 5 False Bay, KwaZulu-Natal",KwaZulu-Natal,KZN,B,B3,http://www.big5falsebay.co.za,35258,Local
+KZN274,Hlabisa,"Hlabisa, KwaZulu-Natal",KwaZulu-Natal,KZN,B,B4,http://www.hlabisa.org.za,71925,Local
+KZN275,Mtubatuba,"Mtubatuba, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.mtubatuba.org.za,215869,Local
+KZN276,Hlabisa Big Five,"Hlabisa Big Five, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.big5hlabisa.gov.za,131755,Local
+KZN281,Mfolozi,"Mfolozi, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.umfolozi.gov.za,159668,Local
+KZN282,uMhlathuze,"uMhlathuze, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B1,http://www.umhlathuze.org.za,412075,Local
+KZN283,Ntambanana,"Ntambanana, KwaZulu-Natal",KwaZulu-Natal,KZN,B,B4,http://www.ntambanana.org.za,74336,Local
+KZN284,uMlalazi,"uMlalazi, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.umlalazi.gov.za,241416,Local
+KZN285,Mthonjaneni,"Mthonjaneni, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.mthonjaneni.org.za,99289,Local
+KZN286,Nkandla,"Nkandla, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.nkandla.gov.za,108896,Local
+KZN291,Mandeni,"Mandeni, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.mandeni.gov.za,180939,Local
+KZN292,KwaDukuza,"KwaDukuza, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B2,http://www.kwadukuza.gov.za,324912,Local
+KZN293,Ndwedwe,"Ndwedwe, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.ndwedwe.gov.za,165826,Local
+KZN294,Maphumulo,"Maphumulo, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.maphumuloonline.gov.za,110983,Local
+KZN431,Ingwe,"Ingwe, KwaZulu-Natal",KwaZulu-Natal,KZN,B,B4,http://www.ingwe.gov.za,100548,Local
+KZN432,Kwa Sani,"Kwa Sani, KwaZulu-Natal",KwaZulu-Natal,KZN,B,B3,http://www.kwasani.co.za,12898,Local
+KZN433,Greater Kokstad,"Greater Kokstad, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B2,http://www.kokstad.org.za,81676,Local
+KZN434,Johannes Phumani Phungula,"Johannes Phumani Phungula, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.jppmunicipality.gov.za,133032,Local
+KZN435,Umzimkhulu,"Umzimkhulu, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B4,http://www.umzimkhululm.gov.za,220620,Local
+KZN436,Dr Nkosazana Dlamini Zuma,"Dr Nkosazana Dlamini Zuma, Kwazulu-Natal",Kwazulu-Natal,KZ,B,B3,http://www.ndz.gov.za,128565,Local
+LIM331,Greater Giyani,"Greater Giyani, Limpopo",Limpopo,LP,B,B4,http://www.greatergiyani.gov.za,316841,Local
+LIM332,Greater Letaba,"Greater Letaba, Limpopo",Limpopo,LP,B,B4,http://www.greaterletaba.gov.za,261038,Local
+LIM333,Greater Tzaneen,"Greater Tzaneen, Limpopo",Limpopo,LP,B,B4,http://www.tzaneen.gov.za,478254,Local
+LIM334,Ba-Phalaborwa,"Ba-Phalaborwa, Limpopo",Limpopo,LP,B,B3,http://www.ba-phalaborwa.gov.za,188603,Local
+LIM335,Maruleng,"Maruleng, Limpopo",Limpopo,LP,B,B4,http://www.maruleng.gov.za,128137,Local
+LIM341,Musina,"Musina, Limpopo",Limpopo,LP,B,B3,http://www.musina.co.za,130899,Local
+LIM342,Mutale,"Mutale, Limpopo",Limpopo,LIM,B,B4,http://www.mutale.gov.za,91870,Local
+LIM343,Thulamela,"Thulamela, Limpopo",Limpopo,LP,B,B4,http://www.thulamela.gov.za,575929,Local
+LIM344,Makhado,"Makhado, Limpopo",Limpopo,LP,B,B4,http://www.makhado.gov.za,502452,Local
+LIM345,Collins Chabane,"Collins Chabane, Limpopo",Limpopo,LP,B,B4,http://www.collinschabane.gov.za,443798,Local
+LIM351,Blouberg,"Blouberg, Limpopo",Limpopo,LP,B,B4,http://www.blouberg.gov.za,192109,Local
+LIM352,Aganang,"Aganang, Limpopo",Limpopo,LIM,B,B4,http://www.aganang.gov.za,131164,Local
+LIM353,Molemole,"Molemole, Limpopo",Limpopo,LP,B,B4,http://www.molemole.gov.za,127130,Local
+LIM354,Polokwane,"Polokwane, Limpopo",Limpopo,LP,B,B1,http://www.polokwane.gov.za,843459,Local
+LIM355,Lepelle-Nkumpi,"Lepelle-Nkumpi, Limpopo",Limpopo,LP,B,B4,http://www.lepelle-nkumpi.gov.za,284404,Local
+LIM361,Thabazimbi,"Thabazimbi, Limpopo",Limpopo,LP,B,B3,http://www.thabazimbi.gov.za,65047,Local
+LIM362,Lephalale,"Lephalale, Limpopo",Limpopo,LP,B,B3,http://www.lephalale.gov.za,125198,Local
+LIM364,Mookgopong,"Mookgopong, Limpopo",Limpopo,LIM,B,B3,,35640,Local
+LIM365,Modimolle,"Modimolle, Limpopo",Limpopo,LIM,B,B3,http://www.modimolle.gov.za,68513,Local
+LIM366,Bela Bela,"Bela Bela, Limpopo",Limpopo,LP,B,B3,http://www.belabela.gov.za,64306,Local
+LIM367,Mogalakwena,"Mogalakwena, Limpopo",Limpopo,LP,B,B2,http://www.mogalakwena.gov.za,378198,Local
+LIM368,Modimolle-Mookgopong,"Modimolle-Mookgopong, Limpopo",Limpopo,LP,B,B3,http://www.mmlm.gov.za,130113,Local
+LIM471,Ephraim Mogale,"Ephraim Mogale, Limpopo",Limpopo,LP,B,B4,http://www.ephraimmogalelm.gov.za,132468,Local
+LIM472,Elias Motsoaledi,"Elias Motsoaledi, Limpopo",Limpopo,LP,B,B4,http://www.eliasmotsoaledi.gov.za,288049,Local
+LIM473,Makhuduthamaga,"Makhuduthamaga, Limpopo",Limpopo,LP,B,B4,http://www.Makhuduthamaga.Gov.Za,340328,Local
+LIM474,Fetakgomo,"Fetakgomo, Limpopo",Limpopo,LIM,B,B4,http://www.fetakgomo.gov.za,93795,Local
+LIM475,Greater Tubatse,"Greater Tubatse, Limpopo",Limpopo,LIM,B,B4,http://www.tubatse.gov.za,335676,Local
+LIM476,Tubatse Fetakgomo,"Tubatse Fetakgomo, Limpopo",Limpopo,LP,B,B4,http://,575960,Local
+MAN,Mangaung,"Mangaung, Free State",Free State,FS,A,A,http://Www.Mangaung.Co.Za,811431,Metropolitan
+MP301,Albert Luthuli,"Albert Luthuli, Mpumalanga",Mpumalanga,MP,B,B4,http://www.albertluthuli.gov.za,247664,Local
+MP302,Msukaligwa,"Msukaligwa, Mpumalanga",Mpumalanga,MP,B,B2,http://www.msukaligwa.gov.za,199314,Local
+MP303,Mkhondo,"Mkhondo, Mpumalanga",Mpumalanga,MP,B,B3,http://www.mkhondo.gov.za,255411,Local
+MP304,Pixley Ka Seme (MP),"Pixley Ka Seme (MP), Mpumalanga",Mpumalanga,MP,B,B3,http://www.pixleykaseme.gov.za,115304,Local
+MP305,Lekwa,"Lekwa, Mpumalanga",Mpumalanga,MP,B,B3,http://www.lekwalm.gov.za,119669,Local
+MP306,Dipaleseng,"Dipaleseng, Mpumalanga",Mpumalanga,MP,B,B3,http://www.dipaleseng.gov.za,35980,Local
+MP307,Govan Mbeki,"Govan Mbeki, Mpumalanga",Mpumalanga,MP,B,B1,http://www.govanmbeki.gov.za,310117,Local
+MP311,Victor Khanye,"Victor Khanye, Mpumalanga",Mpumalanga,MP,B,B3,http://www.delmasmunic.co.za,106149,Local
+MP312,Emalahleni (MP),"Emalahleni (MP), Mpumalanga",Mpumalanga,MP,B,B1,http://www.emalahleni.gov.za,434522,Local
+MP313,Steve Tshwete,"Steve Tshwete, Mpumalanga",Mpumalanga,MP,B,B1,http://www.stlm.gov.za,242031,Local
+MP314,Emakhazeni,"Emakhazeni, Mpumalanga",Mpumalanga,MP,B,B2,http://www.emakhazenilm.co.za,50165,Local
+MP315,Thembisile Hani,"Thembisile Hani, Mpumalanga",Mpumalanga,MP,B,B4,http://www.thembisilehanilm.gov.za,431248,Local
+MP316,Dr J.S. Moroka,"Dr J.S. Moroka, Mpumalanga",Mpumalanga,MP,B,B4,http://www.drjsmlm.gov.za,324855,Local
+MP321,Thaba Chweu,"Thaba Chweu, Mpumalanga",Mpumalanga,MP,B,B3,http://www.thabachweumun.gov.za,118474,Local
+MP322,Mbombela,"Mbombela, Mpumalanga",Mpumalanga,MP,B,B1,http://www.mbombela.gov.za,588794,Local
+MP323,Umjindi,"Umjindi, Mpumalanga",Mpumalanga,MP,B,B3,http://www.umjindi.gov.za,67156,Local
+MP324,Nkomazi,"Nkomazi, Mpumalanga",Mpumalanga,MP,B,B4,http://www.nkomazi.gov.za,591928,Local
+MP325,Bushbuckridge,"Bushbuckridge, Mpumalanga",Mpumalanga,MP,B,B4,http://www.bushbuckridge.gov.za,750821,Local
+MP326,City of Mbombela,"City of Mbombela, Mpumalanga",Mpumalanga,MP,B,B1,http://www.mbombela.gov.za,809674,Local
+NC061,Richtersveld,"Richtersveld, Northern Cape",Northern Cape,NC,B,B3,http://www.richtersveld.gov.za,24235,Local
+NC062,Nama Khoi,"Nama Khoi, Northern Cape",Northern Cape,NC,B,B3,http://www.namakhoi.gov.za,67089,Local
+NC064,Kamiesberg,"Kamiesberg, Northern Cape",Northern Cape,NC,B,B3,http://www.kamiesberg.gov.za,15130,Local
+NC065,Hantam,"Hantam, Northern Cape",Northern Cape,NC,B,B3,http://www.hantam.gov.za,22281,Local
+NC066,Karoo Hoogland,"Karoo Hoogland, Northern Cape",Northern Cape,NC,B,B3,http://www.karoohoogland.gov.za,11691,Local
+NC067,Khai-Ma,"Khai-Ma, Northern Cape",Northern Cape,NC,B,B3,http://www.khaima.gov.za,8510,Local
+NC071,Ubuntu,"Ubuntu, Northern Cape",Northern Cape,NC,B,B3,http://www.ubuntu.gov.za,15836,Local
+NC072,Umsobomvu,"Umsobomvu, Northern Cape",Northern Cape,NC,B,B3,http://www.umsobomvumun.co.za,29555,Local
+NC073,Emthanjeni,"Emthanjeni, Northern Cape",Northern Cape,NC,B,B3,http://www.emthanjeni.co.za,46587,Local
+NC074,Kareeberg,"Kareeberg, Northern Cape",Northern Cape,NC,B,B3,http://www.kareeberg.co.za,10961,Local
+NC075,Renosterberg,"Renosterberg, Northern Cape",Northern Cape,NC,B,B3,http://,10843,Local
+NC076,Thembelihle,"Thembelihle, Northern Cape",Northern Cape,NC,B,B3,http://www.thembelihlemunicipality.gov.za,22542,Local
+NC077,Siyathemba,"Siyathemba, Northern Cape",Northern Cape,NC,B,B3,http://www.siyathemba.gov.za,27102,Local
+NC078,Siyancuma,"Siyancuma, Northern Cape",Northern Cape,NC,B,B3,http://www.siyancuma.gov.za,53165,Local
+NC081,Mier,"Mier, Northern Cape",Northern Cape,NC,B,B3,,7003,Local
+NC082,!Kai! Garib,"!Kai! Garib, Northern Cape",Northern Cape,NC,B,B3,http://www.kaigarib.gov.za,85104,Local
+NC083,//Khara Hais,"//Khara Hais, Northern Cape",Northern Cape,NC,B,B2,http://www.kharahais.gov.za,93494,Local
+NC084,!Kheis,"!Kheis, Northern Cape",Northern Cape,NC,B,B3,http://www.kheismun.co.za,21954,Local
+NC085,Tsantsabane,"Tsantsabane, Northern Cape",Northern Cape,NC,B,B3,http://www.tsantsabane.gov.za,30969,Local
+NC086,Kgatelopele,"Kgatelopele, Northern Cape",Northern Cape,NC,B,B3,http://www.kgatelopele.gov.za,19854,Local
+NC087,Dawid Kruiper,"Dawid Kruiper, Northern Cape",Northern Cape,NC,B,B2,http://www.dkm.gov.za,125744,Local
+NC091,Sol Plaatje,"Sol Plaatje, Northern Cape",Northern Cape,NC,B,B1,http://www.solplaatje.org.za,270078,Local
+NC092,Dikgatlong,"Dikgatlong, Northern Cape",Northern Cape,NC,B,B3,http://www.dikgatlong.gov.za,56967,Local
+NC093,Magareng,"Magareng, Northern Cape",Northern Cape,NC,B,B3,http://www.magareng.gov.za,26816,Local
+NC094,Phokwane,"Phokwane, Northern Cape",Northern Cape,NC,B,B3,http://www.phokwane.gov.za,80482,Local
+NC451,Joe Morolong,"Joe Morolong, Northern Cape",Northern Cape,NC,B,B4,http://www.joemorolong.gov.za,125420,Local
+NC452,Ga-Segonyana,"Ga-Segonyana, Northern Cape",Northern Cape,NC,B,B3,http://www.ga-segonyana.gov.za,117454,Local
+NC453,Gamagara,"Gamagara, Northern Cape",Northern Cape,NC,B,B3,http://www.gamagara.gov.za,29580,Local
+NMA,Nelson Mandela Bay,"Nelson Mandela Bay, Eastern Cape",Eastern Cape,EC,A,A,http://www.mandelametro.gov.za,1190496,Metropolitan
+NW371,Moretele,"Moretele, North West",North West,NW,B,B4,http://,219120,Local
+NW372,Madibeng,"Madibeng, North West",North West,NW,B,B1,http://www.madibeng.gov.za,522566,Local
+NW373,Rustenburg,"Rustenburg, North West",North West,NW,B,B1,http://www.rustenburg.gov.za,562315,Local
+NW374,Kgetlengrivier,"Kgetlengrivier, North West",North West,NW,B,B3,http://www.kgetleng.gov.za,54759,Local
+NW375,Moses Kotane,"Moses Kotane, North West",North West,NW,B,B4,http://www.moseskotane.gov.za,265668,Local
+NW381,Ratlou,"Ratlou, North West",North West,NW,B,B4,http://ratlou.gov.za,128766,Local
+NW382,Tswaing,"Tswaing, North West",North West,NW,B,B3,http://www.tswaing.gov.za,128672,Local
+NW383,Mafikeng,"Mafikeng, North West",North West,NW,B,B2,http://www.mafikeng.gov.za,354504,Local
+NW384,Ditsobotla,"Ditsobotla, North West",North West,NW,B,B3,http://www.ditsobotla.co.za,164176,Local
+NW385,Ramotshere Moiloa,"Ramotshere Moiloa, North West",North West,NW,B,B3,http://www.ramotshere.gov.za,161605,Local
+NW392,Naledi (NW),"Naledi (NW), North West",North West,NW,B,B3,http://www.naledilm.co.za,63755,Local
+NW393,Mamusa,"Mamusa, North West",North West,NW,B,B3,http://www.mamusalm.co.za,70483,Local
+NW394,Greater Taung,"Greater Taung, North West",North West,NW,B,B4,http://www.gtlm.gov.za,202009,Local
+NW396,Lekwa-Teemane,"Lekwa-Teemane, North West",North West,NW,B,B3,http://www.lekwateemane.co.za,59815,Local
+NW397,Kagisano-Molopo,"Kagisano-Molopo, North West",North West,NW,B,B4,http://www.kmlm.gov.za,112130,Local
+NW401,Ventersdorp,"Ventersdorp, North West",North West,NW,B,B3,http://www.ventersdorp.co.za,56702,Local
+NW402,Tlokwe City Council,"Tlokwe City Council, North West",North West,NW,B,B1,http://www.potch.co.za,162762,Local
+NW403,City of Matlosana,"City of Matlosana, North West",North West,NW,B,B1,http://Www.Matlosana.Org.Za,431231,Local
+NW404,Maquassi Hills,"Maquassi Hills, North West",North West,NW,B,B3,http://www.maquassihills.co.za,90302,Local
+NW405,J B Marks,"J B Marks, North West",North West,NW,B,B1,http://www.jbmarks.gov.za,212670,Local
+TSH,City of Tshwane,"City of Tshwane, Gauteng",Gauteng,GT,A,A,http://Www.Tshwane.Gov.Za,4040315,Metropolitan
+WC011,Matzikama,"Matzikama, Western Cape",Western Cape,WC,B,B3,http://www.matzikama.gov.za,69043,Local
+WC012,Cederberg,"Cederberg, Western Cape",Western Cape,WC,B,B3,http://www.cederbergmun.gov.za,55108,Local
+WC013,Bergrivier,"Bergrivier, Western Cape",Western Cape,WC,B,B3,http://www.bergmun.org.za,70276,Local
+WC014,Saldanha Bay,"Saldanha Bay, Western Cape",Western Cape,WC,B,B2,http://www.sbm.gov.za,154635,Local
+WC015,Swartland,"Swartland, Western Cape",Western Cape,WC,B,B3,http://www.Swartland.org.za,148331,Local
+WC022,Witzenberg,"Witzenberg, Western Cape",Western Cape,WC,B,B3,http://Www.Witzenberg.Gov.Za,103765,Local
+WC023,Drakenstein,"Drakenstein, Western Cape",Western Cape,WC,B,B1,http://www.drakenstein.gov.za,276800,Local
+WC024,Stellenbosch,"Stellenbosch, Western Cape",Western Cape,WC,B,B1,http://www.stellenbosch.gov.za,175411,Local
+WC025,Breede Valley,"Breede Valley, Western Cape",Western Cape,WC,B,B2,http://www.bvm.gov.za,212682,Local
+WC026,Langeberg,"Langeberg, Western Cape",Western Cape,WC,B,B3,http://www.langeberg.gov.za,94045,Local
+WC031,Theewaterskloof,"Theewaterskloof, Western Cape",Western Cape,WC,B,B3,http://www.twk.gov.za,139563,Local
+WC032,Overstrand,"Overstrand, Western Cape",Western Cape,WC,B,B2,http://www.overstrand.gov.za,132495,Local
+WC033,Cape Agulhas,"Cape Agulhas, Western Cape",Western Cape,WC,B,B3,http://www.capeagulhas.gov.za,40274,Local
+WC034,Swellendam,"Swellendam, Western Cape",Western Cape,WC,B,B3,http://www.swellenmun.co.za,47114,Local
+WC041,Kannaland,"Kannaland, Western Cape",Western Cape,WC,B,B3,http://www.kannaland.gov.za,31986,Local
+WC042,Hessequa,"Hessequa, Western Cape",Western Cape,WC,B,B3,http://www.hessequa.gov.za,71918,Local
+WC043,Mossel Bay,"Mossel Bay, Western Cape",Western Cape,WC,B,B2,http://www.mosselbay.gov.za,140075,Local
+WC044,George,"George, Western Cape",Western Cape,WC,B,B1,http://www.george.gov.za,294929,Local
+WC045,Oudtshoorn,"Oudtshoorn, Western Cape",Western Cape,WC,B,B2,http://www.oudtmun.gov.za,138257,Local
+WC047,Bitou,"Bitou, Western Cape",Western Cape,WC,B,B3,http://www.bitou.gov.za,65240,Local
+WC048,Knysna,"Knysna, Western Cape",Western Cape,WC,B,B2,http://www.knysna.gov.za,96055,Local
+WC051,Laingsburg,"Laingsburg, Western Cape",Western Cape,WC,B,B3,http://www.laingsburg.gov.za,11366,Local
+WC052,Prince Albert,"Prince Albert, Western Cape",Western Cape,WC,B,B3,http://www.pamun.gov.za,17836,Local
+WC053,Beaufort West,"Beaufort West, Western Cape",Western Cape,WC,B,B3,http://www.beaufortwestmun.co.za,72972,Local
