@@ -34,8 +34,9 @@ This dashboard turns hundreds of financial statements into one ranked, colour-co
   (municipality × financial year), ready for BI tools.
 - **Tested code:** unit tests, an end-to-end pipeline test, and a regression test against the City of
   Cape Town's real 2022/23 audited statements run before every refresh.
-- **Data quality check:** found and worked around mislabelled subtotal codes in the source API
-  (see [methodology](docs/methodology.md#line-items-used)).
+- **Data quality checks:** found and worked around mislabelled subtotal codes in the source API,
+  flags impossible values (e.g. negative liabilities) instead of scoring them, and handles the
+  one-year lag in audit outcomes (see [methodology](docs/methodology.md)).
 - **Power BI dashboard:** overview, ranked risk table, and drill-through per municipality.
 
 ## 🏗️ Architecture
@@ -61,6 +62,36 @@ flowchart LR
 Green = 0 points, Amber = 1, Red = 2. **Risk score = points ÷ maximum possible × 100.**
 0–25 = Healthy, 26–50 = Watch, 51–100 = At risk.
 Full details, assumptions and limitations: [docs/methodology.md](docs/methodology.md).
+
+## 🔎 Key findings (latest audited year, mostly 2024/25)
+
+Based on 256 municipalities scored on the December 2026 data refresh:
+
+- **59% of municipalities are "At risk"**, 20% are on "Watch" and only 21% are "Healthy".
+- **Half can't cover their short-term bills:** 52% have a current ratio below 1.0, and 50% hold
+  less than one month of cash for operating costs.
+- **80% ran an operating deficit** before capital grants.
+- **Only 16% received a clean audit** (unqualified with no findings); 27 municipalities received a
+  disclaimer, adverse opinion, or had outstanding statements.
+- **The Western Cape is the clear outlier:** average risk score 25 with 13% at risk, against more
+  than 85% at risk in Gauteng, the Free State and Mpumalanga.
+- **Metros:** Cape Town scores 0 (Healthy). Nelson Mandela Bay and eThekwini are on Watch.
+  Johannesburg (87.5), Ekurhuleni, Tshwane, Mangaung and Buffalo City are At risk.
+
+| Province | Municipalities | Avg risk score | % At risk |
+|---|---|---|---|
+| Western Cape | 30 | 25 | 13% |
+| Eastern Cape | 39 | 53 | 49% |
+| Limpopo | 27 | 53 | 44% |
+| KwaZulu-Natal | 54 | 62 | 56% |
+| Northern Cape | 31 | 68 | 77% |
+| Gauteng | 11 | 69 | 91% |
+| North West | 22 | 74 | 73% |
+| Free State | 22 | 78 | 86% |
+| Mpumalanga | 20 | 78 | 85% |
+
+> Figures are regenerated automatically each month. The latest numbers are always in
+> `data/processed/latest_scorecard.csv`; the table above is a snapshot from the first full run.
 
 ## 🖼️ Dashboard
 

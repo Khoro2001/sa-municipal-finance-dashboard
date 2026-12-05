@@ -63,16 +63,34 @@ def _safe_div(a: pd.Series, b: pd.Series) -> pd.Series:
 
 
 def add_indicators(df: pd.DataFrame) -> pd.DataFrame:
-    """Add the three financial health ratios."""
+    """Add the three financial health ratios and flag impossible source values."""
     df = df.copy()
+    flags = pd.Series([[] for _ in range(len(df))], index=df.index)
+
+    # Liabilities can't be negative or zero: treat as a source data error.
+    bad_liab = df["current_liabilities"] <= 0
+    for i in df.index[bad_liab.fillna(False)]:
+        flags[i].append("non-positive current liabilities")
+    bad_assets = df["current_assets"] < 0
+    for i in df.index[bad_assets.fillna(False)]:
+        flags[i].append("negative current assets")
+
     # Liquidity: can current assets cover bills due within 12 months?
     df["current_ratio"] = _safe_div(df["current_assets"], df["current_liabilities"])
+    df.loc[bad_liab.fillna(False) | bad_assets.fillna(False), "current_ratio"] = np.nan
     # Cash coverage: months of operating costs covered by cash on hand.
     # Non-cash items (depreciation, debt impairment, debts written off) are excluded.
     monthly_cash_costs = (df["total_expenditure"] - df["non_cash_expenses"].fillna(0)) / 12
-    df["cash_coverage_months"] = _safe_div(df["cash_and_equivalents"], monthly_cash_costs)
+    bad_costs = monthly_cash_costs <= 0
+    for i in df.index[bad_costs.fillna(False)]:
+        flags[i].append("non-positive cash costs")
+    df["cash_coverage_months"] = _safe_div(df["cash_and_equivalents"], monthly_cash_costs.where(~bad_costs))
     # Operating margin: surplus or deficit as a share of revenue.
-    df["operating_margin"] = _safe_div(df["operating_surplus"], df["total_revenue"])
+    bad_rev = df["total_revenue"] <= 0
+    for i in df.index[bad_rev.fillna(False)]:
+        flags[i].append("non-positive revenue")
+    df["operating_margin"] = _safe_div(df["operating_surplus"], df["total_revenue"].where(~bad_rev))
+    df["data_quality_flags"] = flags.map(lambda f: "; ".join(f) if f else "")
     return df
 
 
@@ -86,7 +104,27 @@ def tidy_audit(raw: pd.DataFrame) -> pd.DataFrame:
         "opinion.label": "audit_opinion",
     })
     df["financial_year"] = df["financial_year"].astype(int)
-    return df[KEY + ["audit_opinion_code", "audit_opinion"]].drop_duplicates(KEY, keep="last")
+    df = df[KEY + ["audit_opinion_code", "audit_opinion"]].drop_duplicates(KEY, keep="last")
+    df["audit_financial_year"] = df["financial_year"]
+    return df
+
+
+def attach_audit(fin: pd.DataFrame, audit: pd.DataFrame, max_lag_years: int = 1) -> pd.DataFrame:
+    """Join audit outcomes to financial years.
+
+    Auditor-General outcomes are published later than audited financials, so the newest
+    financial year often has no audit outcome yet. In that case we use the municipality's
+    most recent outcome from up to `max_lag_years` earlier, and record which year it came
+    from in `audit_financial_year`.
+    """
+    fin = fin.sort_values("financial_year")
+    audit = audit.sort_values("financial_year").rename(columns={"financial_year": "audit_join_year"})
+    out = pd.merge_asof(
+        fin, audit[["demarcation_code", "audit_join_year", "audit_opinion_code", "audit_opinion", "audit_financial_year"]],
+        left_on="financial_year", right_on="audit_join_year", by="demarcation_code",
+        direction="backward", tolerance=max_lag_years,
+    ).drop(columns="audit_join_year")
+    return out
 
 
 def tidy_municipalities(raw: pd.DataFrame) -> pd.DataFrame:

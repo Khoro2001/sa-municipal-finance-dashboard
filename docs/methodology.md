@@ -68,6 +68,16 @@ cash coverage norm 1–3 months), simplified into three bands:
 
 The scorecard uses each municipality's **most recent year** with enough data.
 
+## Handling gaps and bad data
+- **Audit lag:** Auditor-General outcomes are published later than audited financials. When the
+  newest financial year has no audit outcome yet, the municipality's outcome from the previous
+  year is used, and `audit_financial_year` records which year it came from. Outcomes older than
+  one year are not used.
+- **Impossible values:** zero or negative current liabilities, negative current assets, zero or
+  negative cash costs, and zero or negative revenue are treated as source errors. The affected
+  ratio is left blank (not scored) and the reason is written to `data_quality_flags`.
+- Negative **cash** is kept, because it can genuinely reflect an overdrawn position, and it rates red.
+
 ## Limitations
 - Audited results are published 12–18 months after year end, so the latest year may be incomplete.
 - Municipalities that submit late or not at all have gaps; these show as *Insufficient data*

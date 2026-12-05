@@ -25,6 +25,8 @@
 | cash_coverage_months | cash ÷ monthly cash operating costs |
 | operating_margin | operating_surplus ÷ total_revenue (decimal; 0.05 = 5%) |
 | audit_opinion_code / audit_opinion | Auditor-General outcome |
+| audit_financial_year | Year the audit outcome relates to (may be one year earlier than `financial_year`) |
+| data_quality_flags | Reasons any ratio was left blank because the source value was impossible |
 | *_rating | Green / Amber / Red rating per indicator |
 | indicators_available | Number of indicators with data (0–4) |
 | risk_score | 0 (healthy) – 100 (all red) |

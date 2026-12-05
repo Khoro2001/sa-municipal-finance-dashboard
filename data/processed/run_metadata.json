@@ -1,5 +1,5 @@
 {
-  "refreshed_at_utc": "2026-12-05T11:05:18+00:00",
+  "refreshed_at_utc": "2026-12-05T11:06:25+00:00",
   "financial_years_requested": [
     2022,
     2023,
@@ -8,10 +8,10 @@
     2026
   ],
   "municipalities": 292,
-  "municipality_years_scored": 976,
+  "municipality_years_scored": 971,
   "status_counts_latest": {
-    "At risk": 155,
-    "Watch": 56,
-    "Healthy": 45
+    "At risk": 151,
+    "Healthy": 54,
+    "Watch": 51
   }
 }

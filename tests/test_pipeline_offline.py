@@ -55,5 +55,6 @@ def test_offline_pipeline(tmp_path, monkeypatch):
     assert fact.loc["AAA", "risk_status"] == "Healthy"
     assert fact.loc["BBB", "risk_status"] == "At risk"
     assert fact.loc["AAA", "financial_year_label"] == "2023/24"
+    assert fact.loc["AAA", "data_quality_flags"] == ""
     for name in ["dim_municipality.csv", "fact_municipal_health.csv", "latest_scorecard.csv", "run_metadata.json"]:
         assert (processed / name).exists()

@@ -29,7 +29,7 @@ def run(offline: bool = False) -> pd.DataFrame:
     fin = transform.tidy_financials(raw["financial_position"], raw["income_expenditure"])
     fin = transform.add_indicators(fin)
     audit = transform.tidy_audit(raw["audit_opinions"])
-    fact = fin.merge(audit, on=transform.KEY, how="outer")
+    fact = transform.attach_audit(fin, audit)
     fact["municipality_name"] = fact["municipality_name"].fillna(
         fact["demarcation_code"].map(dim_muni.set_index("demarcation_code")["municipality_name"])
     )
