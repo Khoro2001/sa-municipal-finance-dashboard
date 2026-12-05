@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "cardRisk",
+  "position": {
+    "x": 764,
+    "y": 96,
+    "z": 5000,
+    "width": 236,
+    "height": 110,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "At Risk Count"
+                }
+              },
+              "queryRef": "latest_scorecard.At Risk Count",
+              "nativeQueryRef": "At Risk Count"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'At risk'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

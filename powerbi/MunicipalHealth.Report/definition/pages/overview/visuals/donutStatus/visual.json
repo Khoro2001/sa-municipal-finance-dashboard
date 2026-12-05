@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "donutStatus",
+  "position": {
+    "x": 20,
+    "y": 222,
+    "z": 7000,
+    "width": 420,
+    "height": 478,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "risk_status"
+                }
+              },
+              "queryRef": "latest_scorecard.risk_status",
+              "nativeQueryRef": "risk_status"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "Municipalities Scored"
+                }
+              },
+              "queryRef": "latest_scorecard.Municipalities Scored",
+              "nativeQueryRef": "Municipalities Scored"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Status breakdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

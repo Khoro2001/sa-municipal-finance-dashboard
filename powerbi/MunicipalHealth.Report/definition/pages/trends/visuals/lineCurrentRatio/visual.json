@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "lineCurrentRatio",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 2000,
+    "width": 620,
+    "height": 300,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_municipal_health"
+                    }
+                  },
+                  "Property": "financial_year_label"
+                }
+              },
+              "queryRef": "fact_municipal_health.financial_year_label",
+              "nativeQueryRef": "financial_year_label"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_municipal_health"
+                    }
+                  },
+                  "Property": "Current Ratio"
+                }
+              },
+              "queryRef": "fact_municipal_health.Current Ratio",
+              "nativeQueryRef": "Current Ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_municipal_health"
+                    }
+                  },
+                  "Property": "Current Ratio Norm"
+                }
+              },
+              "queryRef": "fact_municipal_health.Current Ratio Norm",
+              "nativeQueryRef": "Current Ratio Norm"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Current ratio vs norm (1.5)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "MunicipalHealth"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1c36e087-ad25-5fce-b93b-1c32fab4492c"
+  }
+}

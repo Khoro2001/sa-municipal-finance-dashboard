@@ -1,0 +1,56 @@
+table dim_municipality
+	lineageTag: 04cda7ec-dce8-5508-a46c-ea78626aa492
+
+	column demarcation_code
+		dataType: string
+		lineageTag: a5df6200-b98c-580e-b893-c3b7bad4b1b1
+		summarizeBy: none
+		sourceColumn: demarcation_code
+
+		annotation SummarizationSetBy = User
+
+	column municipality_name
+		dataType: string
+		lineageTag: b86f3481-7d0e-5272-9fd5-58b4cb500581
+		summarizeBy: none
+		sourceColumn: municipality_name
+
+		annotation SummarizationSetBy = User
+
+	column province
+		dataType: string
+		lineageTag: 11733b6c-1334-581c-bdc3-876e07b4ef80
+		summarizeBy: none
+		sourceColumn: province
+
+		annotation SummarizationSetBy = User
+
+	column category_name
+		dataType: string
+		lineageTag: cfd11c87-5e53-5380-a697-c3fa542e92d9
+		summarizeBy: none
+		sourceColumn: category_name
+
+		annotation SummarizationSetBy = User
+
+	column population
+		dataType: int64
+		formatString: #,0
+		lineageTag: ea6664c1-d3e6-5666-ba37-074d5283fdf1
+		summarizeBy: none
+		sourceColumn: population
+
+		annotation SummarizationSetBy = User
+
+	partition dim_municipality = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/sa-municipal-finance-dashboard/main/data/processed/dim_municipality.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"demarcation_code", "municipality_name", "province", "category_name", "population"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"demarcation_code", type text}, {"municipality_name", type text}, {"province", type text}, {"category_name", type text}, {"population", Int64.Type}}, "en-US")
+				in
+				    Typed
+

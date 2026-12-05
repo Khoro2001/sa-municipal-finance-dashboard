@@ -1,0 +1,133 @@
+table fact_municipal_health
+	lineageTag: 490471ff-ae12-5032-add9-48ac09025644
+
+	measure 'Current Ratio' = AVERAGE ( fact_municipal_health[current_ratio] )
+		formatString: 0.00
+		lineageTag: 8502ee27-1fad-5fe7-95b3-bbe8e6f28664
+
+	measure 'Cash Coverage (months)' = AVERAGE ( fact_municipal_health[cash_coverage_months] )
+		formatString: 0.0
+		lineageTag: 9a5ab72c-7dde-59af-834d-555785db867f
+
+	measure 'Operating Margin' = AVERAGE ( fact_municipal_health[operating_margin] )
+		formatString: 0.0%
+		lineageTag: 6bf02384-239f-58eb-9d55-3612f9428d3c
+
+	measure 'Risk Score' = AVERAGE ( fact_municipal_health[risk_score] )
+		formatString: 0.0
+		lineageTag: 5b7ff09e-d1ba-53ff-90c3-51f0401bcd71
+
+	measure 'Current Ratio Norm' = 1.5
+		formatString: 0.0
+		lineageTag: b3a6c994-4ef4-5795-96f6-30c94bf7cd97
+
+	measure 'Cash Coverage Norm' = 1
+		formatString: 0.0
+		lineageTag: ffd1f415-a3fe-57b0-bcbd-f7631e162ceb
+
+	column demarcation_code
+		dataType: string
+		lineageTag: 082d442d-f738-593b-b108-47d2143da370
+		summarizeBy: none
+		sourceColumn: demarcation_code
+
+		annotation SummarizationSetBy = User
+
+	column municipality_name
+		dataType: string
+		lineageTag: 7134caeb-1be1-5852-9427-98a922713294
+		summarizeBy: none
+		sourceColumn: municipality_name
+
+		annotation SummarizationSetBy = User
+
+	column financial_year
+		dataType: int64
+		formatString: 0
+		lineageTag: 78c0a63c-da4f-50c3-986a-550f5c7f5545
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = User
+
+	column financial_year_label
+		dataType: string
+		lineageTag: b98dd0a2-da99-5d21-af71-2d87aae64b4e
+		summarizeBy: none
+		sourceColumn: financial_year_label
+		sortByColumn: financial_year
+
+		annotation SummarizationSetBy = User
+
+	column current_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3c3fee9f-3025-5a06-9272-b73df6ff7c1f
+		summarizeBy: none
+		sourceColumn: current_ratio
+
+		annotation SummarizationSetBy = User
+
+	column cash_coverage_months
+		dataType: double
+		formatString: 0.0
+		lineageTag: 7bed1a27-9ad5-5aea-af8e-1b7425b1ef88
+		summarizeBy: none
+		sourceColumn: cash_coverage_months
+
+		annotation SummarizationSetBy = User
+
+	column operating_margin
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 4ea4d632-fbd8-5c39-b2fe-ce9bc56c9e1d
+		summarizeBy: none
+		sourceColumn: operating_margin
+
+		annotation SummarizationSetBy = User
+
+	column audit_opinion
+		dataType: string
+		lineageTag: 434e6130-9aa1-55ef-b7e4-6a66f6518985
+		summarizeBy: none
+		sourceColumn: audit_opinion
+
+		annotation SummarizationSetBy = User
+
+	column audit_opinion_code
+		dataType: string
+		lineageTag: d29314c8-c604-5dbf-b423-587a85cc7b8d
+		summarizeBy: none
+		sourceColumn: audit_opinion_code
+
+		annotation SummarizationSetBy = User
+
+	column risk_score
+		dataType: double
+		formatString: 0.0
+		lineageTag: a240a527-92ee-5da4-ae9c-609e5f48232f
+		summarizeBy: none
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = User
+
+	column risk_status
+		dataType: string
+		lineageTag: 3bc8b31a-8736-59a6-a2c2-e5e4ee6e97cc
+		summarizeBy: none
+		sourceColumn: risk_status
+
+		annotation SummarizationSetBy = User
+
+	partition fact_municipal_health = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/sa-municipal-finance-dashboard/main/data/processed/fact_municipal_health.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"demarcation_code", "municipality_name", "financial_year", "financial_year_label", "current_ratio", "cash_coverage_months", "operating_margin", "audit_opinion", "audit_opinion_code", "risk_score", "risk_status"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"demarcation_code", type text}, {"municipality_name", type text}, {"financial_year", Int64.Type}, {"financial_year_label", type text}, {"current_ratio", type number}, {"cash_coverage_months", type number}, {"operating_margin", type number}, {"audit_opinion", type text}, {"audit_opinion_code", type text}, {"risk_score", type number}, {"risk_status", type text}}, "en-US")
+				in
+				    Typed
+

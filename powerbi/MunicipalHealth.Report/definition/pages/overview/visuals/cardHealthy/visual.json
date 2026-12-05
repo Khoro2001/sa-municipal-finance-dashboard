@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "cardHealthy",
+  "position": {
+    "x": 268,
+    "y": 96,
+    "z": 3000,
+    "width": 236,
+    "height": 110,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "Healthy Count"
+                }
+              },
+              "queryRef": "latest_scorecard.Healthy Count",
+              "nativeQueryRef": "Healthy Count"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Healthy'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "MunicipalHealth"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "eafea63c-7c16-5a9b-a713-dbdf5c3bbb68"
+  }
+}

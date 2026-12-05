@@ -1,0 +1,175 @@
+table latest_scorecard
+	lineageTag: 628a3362-8688-5c96-94fb-2ca2cccaa431
+
+	measure 'Municipalities Scored' = DISTINCTCOUNT ( latest_scorecard[demarcation_code] )
+		formatString: 0
+		lineageTag: c6f9cb04-9f30-5b55-9da6-eb6052fb6645
+
+	measure 'Healthy Count' = CALCULATE ( [Municipalities Scored], latest_scorecard[risk_status] = "Healthy" )
+		formatString: 0
+		lineageTag: 7a6295d8-d33a-56da-8d27-5495b9bd431b
+
+	measure 'Watch Count' = CALCULATE ( [Municipalities Scored], latest_scorecard[risk_status] = "Watch" )
+		formatString: 0
+		lineageTag: 69d94727-2c06-536a-8781-26c938d85782
+
+	measure 'At Risk Count' = CALCULATE ( [Municipalities Scored], latest_scorecard[risk_status] = "At risk" )
+		formatString: 0
+		lineageTag: 785e49c1-9c3d-51ff-a2e4-f71c5b52d721
+
+	measure '% At Risk' = DIVIDE ( [At Risk Count], [Municipalities Scored] )
+		formatString: 0%
+		lineageTag: 59a47352-88b8-5fa6-aa9d-48d59d499729
+
+	measure 'Avg Risk Score' = AVERAGE ( latest_scorecard[risk_score] )
+		formatString: 0.0
+		lineageTag: 3fa067b4-436a-5dc4-923b-7155addd5aef
+
+	measure '% Clean Audits' = DIVIDE ( CALCULATE ( COUNTROWS ( latest_scorecard ), latest_scorecard[audit_opinion_code] = "unqualified" ), CALCULATE ( COUNTROWS ( latest_scorecard ), NOT ISBLANK ( latest_scorecard[audit_opinion_code] ) ) )
+		formatString: 0%
+		lineageTag: 4d8df78a-5d5e-55b6-aa44-f4bf7a1eba58
+
+	measure 'Status Colour' = SWITCH ( SELECTEDVALUE ( latest_scorecard[risk_status] ), "Healthy", "#2E9E5B", "Watch", "#E59A00", "At risk", "#D64545", "#9AA5B1" )
+		lineageTag: 0fae44bf-7441-5fa2-84b0-9e119b9a5485
+
+	measure 'Risk Score Colour' = VAR s = [Avg Risk Score] RETURN SWITCH ( TRUE (), ISBLANK ( s ), "#9AA5B1", s <= 25, "#2E9E5B", s <= 50, "#E59A00", "#D64545" )
+		lineageTag: b34bf91b-e189-50cd-9010-08ccd55f988b
+
+	column demarcation_code
+		dataType: string
+		lineageTag: a3c95b15-7070-5a7c-8cd4-c1718a879b8a
+		summarizeBy: none
+		sourceColumn: demarcation_code
+
+		annotation SummarizationSetBy = User
+
+	column municipality_name
+		dataType: string
+		lineageTag: 523303ae-f64d-52df-85d1-241ea733c5f1
+		summarizeBy: none
+		sourceColumn: municipality_name
+
+		annotation SummarizationSetBy = User
+
+	column financial_year
+		dataType: int64
+		formatString: 0
+		lineageTag: a8cc2947-bcd4-5f64-bd30-5ef0dcdb406e
+		summarizeBy: none
+		sourceColumn: financial_year
+
+		annotation SummarizationSetBy = User
+
+	column financial_year_label
+		dataType: string
+		lineageTag: 46f47097-be8a-5af2-9a9d-437a89437bdf
+		summarizeBy: none
+		sourceColumn: financial_year_label
+		sortByColumn: financial_year
+
+		annotation SummarizationSetBy = User
+
+	column current_ratio
+		dataType: double
+		formatString: 0.00
+		lineageTag: 3b91dfc9-1427-573a-8195-d0cf183f5ae4
+		summarizeBy: none
+		sourceColumn: current_ratio
+
+		annotation SummarizationSetBy = User
+
+	column cash_coverage_months
+		dataType: double
+		formatString: 0.0
+		lineageTag: bda8aebe-8487-54ee-a58e-cef9a874782f
+		summarizeBy: none
+		sourceColumn: cash_coverage_months
+
+		annotation SummarizationSetBy = User
+
+	column operating_margin
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 6d4b31c9-5c32-5863-8701-23499a6424c8
+		summarizeBy: none
+		sourceColumn: operating_margin
+
+		annotation SummarizationSetBy = User
+
+	column audit_opinion
+		dataType: string
+		lineageTag: 324c7d32-075c-54a2-a8b1-1a8217e74067
+		summarizeBy: none
+		sourceColumn: audit_opinion
+
+		annotation SummarizationSetBy = User
+
+	column audit_opinion_code
+		dataType: string
+		lineageTag: d6aa861c-b3a2-51ec-a118-0f27512b94ea
+		summarizeBy: none
+		sourceColumn: audit_opinion_code
+
+		annotation SummarizationSetBy = User
+
+	column current_ratio_rating
+		dataType: string
+		lineageTag: 286e4f07-e35f-5f06-aa43-d8acd1304d51
+		summarizeBy: none
+		sourceColumn: current_ratio_rating
+
+		annotation SummarizationSetBy = User
+
+	column cash_coverage_rating
+		dataType: string
+		lineageTag: 18d4759e-a972-557a-9112-94466245da70
+		summarizeBy: none
+		sourceColumn: cash_coverage_rating
+
+		annotation SummarizationSetBy = User
+
+	column operating_margin_rating
+		dataType: string
+		lineageTag: 1734d1ca-d6c8-5d68-9581-b3a760b5edf0
+		summarizeBy: none
+		sourceColumn: operating_margin_rating
+
+		annotation SummarizationSetBy = User
+
+	column audit_rating
+		dataType: string
+		lineageTag: 8e9731be-5c49-59cb-9d15-38eda1d58cdb
+		summarizeBy: none
+		sourceColumn: audit_rating
+
+		annotation SummarizationSetBy = User
+
+	column risk_score
+		dataType: double
+		formatString: 0.0
+		lineageTag: 5818321b-de46-5ec3-8bd7-25ba6637db3b
+		summarizeBy: none
+		sourceColumn: risk_score
+
+		annotation SummarizationSetBy = User
+
+	column risk_status
+		dataType: string
+		lineageTag: e4e794ab-c835-5a2b-8485-a88e8d375c9d
+		summarizeBy: none
+		sourceColumn: risk_status
+
+		annotation SummarizationSetBy = User
+
+	partition latest_scorecard = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/sa-municipal-finance-dashboard/main/data/processed/latest_scorecard.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"demarcation_code", "municipality_name", "financial_year", "financial_year_label", "current_ratio", "cash_coverage_months", "operating_margin", "audit_opinion", "audit_opinion_code", "current_ratio_rating", "cash_coverage_rating", "operating_margin_rating", "audit_rating", "risk_score", "risk_status"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"demarcation_code", type text}, {"municipality_name", type text}, {"financial_year", Int64.Type}, {"financial_year_label", type text}, {"current_ratio", type number}, {"cash_coverage_months", type number}, {"operating_margin", type number}, {"audit_opinion", type text}, {"audit_opinion_code", type text}, {"current_ratio_rating", type text}, {"cash_coverage_rating", type text}, {"operating_margin_rating", type text}, {"audit_rating", type text}, {"risk_score", type number}, {"risk_status", type text}}, "en-US")
+				in
+				    Typed
+

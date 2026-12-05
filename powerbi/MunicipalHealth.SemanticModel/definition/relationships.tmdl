@@ -1,0 +1,8 @@
+relationship 1bda5676-c70f-5848-a634-20d713936c4d
+	fromColumn: latest_scorecard.demarcation_code
+	toColumn: dim_municipality.demarcation_code
+
+relationship ce6123fa-9172-567f-91cd-e30f2277d683
+	fromColumn: fact_municipal_health.demarcation_code
+	toColumn: dim_municipality.demarcation_code
+

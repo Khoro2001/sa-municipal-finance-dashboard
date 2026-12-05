@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "cardTotal",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 2000,
+    "width": 236,
+    "height": 110,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "Municipalities Scored"
+                }
+              },
+              "queryRef": "latest_scorecard.Municipalities Scored",
+              "nativeQueryRef": "Municipalities Scored"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Municipalities scored'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "lineCash",
+  "position": {
+    "x": 656,
+    "y": 96,
+    "z": 3000,
+    "width": 604,
+    "height": 300,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_municipal_health"
+                    }
+                  },
+                  "Property": "financial_year_label"
+                }
+              },
+              "queryRef": "fact_municipal_health.financial_year_label",
+              "nativeQueryRef": "financial_year_label"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_municipal_health"
+                    }
+                  },
+                  "Property": "Cash Coverage (months)"
+                }
+              },
+              "queryRef": "fact_municipal_health.Cash Coverage (months)",
+              "nativeQueryRef": "Cash Coverage (months)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_municipal_health"
+                    }
+                  },
+                  "Property": "Cash Coverage Norm"
+                }
+              },
+              "queryRef": "fact_municipal_health.Cash Coverage Norm",
+              "nativeQueryRef": "Cash Coverage Norm"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cash coverage in months vs norm (1)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "lineRisk",
+  "position": {
+    "x": 656,
+    "y": 412,
+    "z": 5000,
+    "width": 604,
+    "height": 288,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_municipal_health"
+                    }
+                  },
+                  "Property": "financial_year_label"
+                }
+              },
+              "queryRef": "fact_municipal_health.financial_year_label",
+              "nativeQueryRef": "financial_year_label"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_municipal_health"
+                    }
+                  },
+                  "Property": "Risk Score"
+                }
+              },
+              "queryRef": "fact_municipal_health.Risk Score",
+              "nativeQueryRef": "Risk Score"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Risk score over time (lower is better)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

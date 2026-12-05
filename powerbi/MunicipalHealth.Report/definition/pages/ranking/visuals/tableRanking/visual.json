@@ -1,0 +1,206 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tableRanking",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 2000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "municipality_name"
+                }
+              },
+              "queryRef": "latest_scorecard.municipality_name",
+              "nativeQueryRef": "municipality_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_municipality"
+                    }
+                  },
+                  "Property": "province"
+                }
+              },
+              "queryRef": "dim_municipality.province",
+              "nativeQueryRef": "province"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "financial_year_label"
+                }
+              },
+              "queryRef": "latest_scorecard.financial_year_label",
+              "nativeQueryRef": "financial_year_label"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "current_ratio"
+                }
+              },
+              "queryRef": "latest_scorecard.current_ratio",
+              "nativeQueryRef": "current_ratio"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "cash_coverage_months"
+                }
+              },
+              "queryRef": "latest_scorecard.cash_coverage_months",
+              "nativeQueryRef": "cash_coverage_months"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "operating_margin"
+                }
+              },
+              "queryRef": "latest_scorecard.operating_margin",
+              "nativeQueryRef": "operating_margin"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "audit_opinion"
+                }
+              },
+              "queryRef": "latest_scorecard.audit_opinion",
+              "nativeQueryRef": "audit_opinion"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "risk_score"
+                }
+              },
+              "queryRef": "latest_scorecard.risk_score",
+              "nativeQueryRef": "risk_score"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "latest_scorecard"
+                    }
+                  },
+                  "Property": "risk_status"
+                }
+              },
+              "queryRef": "latest_scorecard.risk_status",
+              "nativeQueryRef": "risk_status"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "backColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "latest_scorecard"
+                        }
+                      },
+                      "Property": "Status Colour"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 1
+                }
+              }
+            ],
+            "metadata": "latest_scorecard.risk_status"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Traffic-light ranking (latest audited year)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
