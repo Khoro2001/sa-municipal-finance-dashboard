@@ -5,6 +5,8 @@
 ![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-F2C811)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green)
 
+### 👉 [Open the live dashboard](https://khoro2001.github.io/sa-municipal-finance-dashboard/)
+
 **Which South African municipalities are financially healthy, and which are at risk?**
 
 This project answers that with public, audited data from National Treasury. An automated
@@ -37,7 +39,9 @@ This dashboard turns hundreds of financial statements into one ranked, colour-co
 - **Data quality checks:** found and worked around mislabelled subtotal codes in the source API,
   flags impossible values (e.g. negative liabilities) instead of scoring them, and handles the
   one-year lag in audit outcomes (see [methodology](docs/methodology.md)).
-- **Power BI dashboard:** overview, ranked risk table, and drill-through per municipality.
+- **Live web dashboard:** hosted on GitHub Pages, reading the latest data straight from this repo,
+  so it updates itself after every monthly refresh.
+- **Power BI assets:** DAX measures, report theme and a step-by-step build guide for the same report in Power BI.
 
 ## 🏗️ Architecture
 
@@ -46,7 +50,8 @@ flowchart LR
     A[National Treasury<br/>Municipal Money API] -->|extract.py| B[(data/raw<br/>CSV)]
     B -->|transform.py<br/>reshape + ratios| C[Indicators]
     C -->|score.py<br/>traffic lights| D[(data/processed<br/>star schema CSV)]
-    D -->|Get data: Web| E[Power BI<br/>dashboard]
+    D -->|fetch| E[Web dashboard<br/>GitHub Pages]
+    D -->|Get data: Web| G[Power BI<br/>report]
     F[GitHub Actions<br/>monthly schedule] -.runs.-> A
 ```
 
@@ -95,14 +100,20 @@ Based on 256 municipalities scored on the December 2026 data refresh:
 
 ## 🖼️ Dashboard
 
-> Screenshots are added to `docs/images/` once the Power BI report is built.
-> Build steps: [docs/powerbi_build_guide.md](docs/powerbi_build_guide.md).
+**Live:** https://khoro2001.github.io/sa-municipal-finance-dashboard/
 
-| Page | What it shows |
+![Dashboard overview](docs/images/dashboard_overview.png)
+
+| Risk ranking (filtered to Gauteng) | Drill-down: City of Johannesburg trend vs Treasury norms |
 |---|---|
-| Overview | Number of municipalities per status, % clean audits, average risk by province |
-| Risk ranking | Traffic-light table of every municipality, sorted from highest risk |
-| Municipality drill-through | Five-year trend of each indicator against Treasury norms |
+| ![Ranking](docs/images/dashboard_ranking.png) | ![Drill-down](docs/images/dashboard_drilldown.png) |
+
+The web dashboard has filters (province, municipality type, status and search), KPI cards, a status
+breakdown, average risk by province, a sortable traffic-light ranking table, and a 4-year trend
+for any municipality you click.
+
+The same report can be built in **Power BI Desktop** with the DAX measures and theme in `powerbi/`;
+see [docs/powerbi_build_guide.md](docs/powerbi_build_guide.md).
 
 ## 📁 Project structure
 
@@ -160,6 +171,7 @@ Outputs land in `data/processed/`:
 | Dimensional modelling (star schema) | `data/processed/`, Power BI model |
 | Automation / CI with GitHub Actions | `.github/workflows/refresh-data.yml` |
 | Testing with pytest | `tests/` |
+| Dashboard design and front-end (Chart.js) | `docs/index.html` |
 | BI and DAX | `powerbi/` |
 | Documentation | `docs/` |
 
