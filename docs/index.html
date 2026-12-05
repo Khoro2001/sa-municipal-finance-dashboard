@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SA Municipal Finance Health Dashboard</title>
+<meta name="description" content="Financial health scorecard for South African municipalities, built from National Treasury's Municipal Money data.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+<style>
+  :root {
+    --navy: #1F3A5F; --teal: #2A7F8E; --ink: #1F2933; --muted: #607080; --line: #E3E8EE; --bg: #F5F7FA;
+    --green: #2E9E5B; --amber: #E59A00; --red: #D64545; --grey: #9AA5B1;
+    --green-bg: #E3F4EA; --amber-bg: #FDF1D8; --red-bg: #FBE4E4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--navy); color: #fff; padding: 22px 32px 18px; }
+  header h1 { margin: 0; font-size: 24px; font-weight: 600; }
+  header p { margin: 6px 0 0; color: #C9D6E6; font-size: 14px; }
+  main { max-width: 1280px; margin: 0 auto; padding: 20px 24px 40px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin-bottom: 18px; }
+  .filters label { font-size: 12px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+  select, input[type=search] { font: inherit; font-size: 14px; padding: 7px 10px; border: 1px solid #C9D3DD; border-radius: 6px; background: #fff; min-width: 180px; }
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+  .kpi .value { font-size: 28px; font-weight: 600; margin-top: 4px; }
+  .kpi.green .value { color: var(--green); } .kpi.amber .value { color: var(--amber); } .kpi.red .value { color: var(--red); }
+  .grid2 { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; margin-bottom: 18px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card h2 { margin: 0 0 12px; font-size: 15px; font-weight: 600; color: var(--navy); }
+  .chartbox { position: relative; height: 280px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; font-weight: 600; color: var(--muted); border-bottom: 2px solid var(--line); padding: 8px; cursor: pointer; white-space: nowrap; user-select: none; }
+  th.num, td.num { text-align: right; }
+  td { border-bottom: 1px solid var(--line); padding: 7px 8px; }
+  tbody tr { cursor: pointer; }
+  tbody tr:hover { background: #F0F4F8; }
+  tbody tr.selected { background: #E6EEF7; }
+  .r-Green { background: var(--green-bg); color: #1D6B3D; } .r-Amber { background: var(--amber-bg); color: #8A5C00; } .r-Red { background: var(--red-bg); color: #9B2C2C; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; color: #fff; }
+  .s-Healthy { background: var(--green); } .s-Watch { background: var(--amber); } .s-At.risk, .s-At-risk { background: var(--red); } .s-Insufficient { background: var(--grey); }
+  .tablewrap { max-height: 520px; overflow: auto; }
+  .tablewrap thead th { position: sticky; top: 0; background: #fff; z-index: 1; }
+  #detail { display: none; }
+  #detail .meta { color: var(--muted); font-size: 13px; margin: -6px 0 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .grid3 .chartbox { height: 220px; }
+  .note { font-size: 12px; color: var(--muted); }
+  footer { max-width: 1280px; margin: 0 auto; padding: 0 24px 40px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  footer a { color: var(--teal); }
+  .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 10px; }
+  .legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; background: var(--c); }
+  #error { display: none; background: var(--red-bg); color: #9B2C2C; padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
+  @media (max-width: 900px) { .kpis { grid-template-columns: repeat(2, 1fr); } .grid2, .grid3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>South African Municipal Finance Health</h1>
+  <p>Traffic-light risk scores for every municipality, from audited National Treasury data. <span id="refreshed"></span></p>
+</header>
+<main>
+  <div id="error"></div>
+
+  <div class="filters">
+    <label>Province <select id="fProvince"><option value="">All provinces</option></select></label>
+    <label>Type <select id="fCategory"><option value="">All types</option></select></label>
+    <label>Status <select id="fStatus"><option value="">All statuses</option><option>Healthy</option><option>Watch</option><option>At risk</option></select></label>
+    <label>Search <input type="search" id="fSearch" placeholder="Municipality name"></label>
+  </div>
+
+  <section class="kpis">
+    <div class="kpi"><div class="label">Municipalities scored</div><div class="value" id="kTotal">–</div></div>
+    <div class="kpi green"><div class="label">Healthy</div><div class="value" id="kHealthy">–</div></div>
+    <div class="kpi amber"><div class="label">Watch</div><div class="value" id="kWatch">–</div></div>
+    <div class="kpi red"><div class="label">At risk</div><div class="value" id="kRisk">–</div></div>
+    <div class="kpi"><div class="label">Clean audits</div><div class="value" id="kAudit">–</div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card"><h2>Status breakdown</h2><div class="chartbox"><canvas id="cStatus"></canvas></div></div>
+    <div class="card"><h2>Average risk score by province <span class="note">(0 = healthy, 100 = every indicator red)</span></h2><div class="chartbox"><canvas id="cProvince"></canvas></div></div>
+  </section>
+
+  <section class="card" id="detail">
+    <h2 id="dTitle"></h2>
+    <div class="meta" id="dMeta"></div>
+    <div class="grid3">
+      <div><div class="note">Current ratio (norm ≥ 1.5)</div><div class="chartbox"><canvas id="dCR"></canvas></div></div>
+      <div><div class="note">Cash coverage, months (norm ≥ 1)</div><div class="chartbox"><canvas id="dCash"></canvas></div></div>
+      <div><div class="note">Operating margin, % (norm ≥ 0)</div><div class="chartbox"><canvas id="dMargin"></canvas></div></div>
+    </div>
+  </section>
+  <div style="height:18px"></div>
+
+  <section class="card">
+    <h2>Risk ranking <span class="note">Click a column to sort, or a row to see that municipality's 4-year trend.</span></h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr>
+          <th data-k="municipality_name">Municipality</th>
+          <th data-k="province">Province</th>
+          <th data-k="financial_year_label">Year</th>
+          <th class="num" data-k="current_ratio">Current ratio</th>
+          <th class="num" data-k="cash_coverage_months">Cash (months)</th>
+          <th class="num" data-k="operating_margin">Op. margin</th>
+          <th data-k="audit_opinion">Audit outcome</th>
+          <th class="num" data-k="risk_score">Risk score</th>
+          <th data-k="risk_status">Status</th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="legend">
+      <span style="--c:var(--green)">Green: meets norm</span>
+      <span style="--c:var(--amber)">Amber: weak</span>
+      <span style="--c:var(--red)">Red: critical</span>
+    </div>
+  </section>
+</main>
+<footer>
+  <p><strong>How scores work.</strong> Four indicators: current ratio (green ≥ 1.5, red &lt; 1.0), cash coverage
+  (green ≥ 3 months, red &lt; 1 month), operating margin (green ≥ 0%, red &lt; −5%) and the Auditor-General outcome
+  (green = clean audit, red = adverse, disclaimer or outstanding). Green = 0 points, amber = 1, red = 2. The risk score is
+  points earned ÷ maximum possible × 100. Healthy ≤ 25, Watch ≤ 50, At risk &gt; 50. Thresholds are simplified from National Treasury's MFMA Circular 71 norms.
+  <a href="https://github.com/Khoro2001/sa-municipal-finance-dashboard/blob/main/docs/methodology.md">Full methodology</a>.</p>
+  <p>Data: <a href="https://municipalmoney.gov.za/">National Treasury – Municipal Money</a>, refreshed monthly by an automated pipeline.
+  Code: <a href="https://github.com/Khoro2001/sa-municipal-finance-dashboard">github.com/Khoro2001/sa-municipal-finance-dashboard</a>.
+  An independent portfolio project, not an official rating. Built by Khoro2001.</p>
+</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const BASE = params.get("data") || "https://raw.githubusercontent.com/Khoro2001/sa-municipal-finance-dashboard/main/data/processed/";
+const COLORS = { Healthy: "#2E9E5B", Watch: "#E59A00", "At risk": "#D64545", Green: "#2E9E5B", Amber: "#E59A00", Red: "#D64545" };
+let latest = [], fact = [], sortKey = "risk_score", sortDir = -1, charts = {};
+
+const loadCsv = name => new Promise((resolve, reject) =>
+  Papa.parse(BASE + name, { download: true, header: true, dynamicTyping: true, skipEmptyLines: true,
+    complete: r => resolve(r.data), error: reject }));
+
+function bandColor(score) { return score == null ? "#9AA5B1" : score <= 25 ? COLORS.Healthy : score <= 50 ? COLORS.Watch : COLORS["At risk"]; }
+function fmt(v, d = 2) { return v == null || Number.isNaN(v) ? "–" : Number(v).toFixed(d); }
+function pct(v) { return v == null || Number.isNaN(v) ? "–" : (v * 100).toFixed(1) + "%"; }
+function esc(s) { return String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+
+function filtered() {
+  const p = fProvince.value, c = fCategory.value, s = fStatus.value, q = fSearch.value.trim().toLowerCase();
+  return latest.filter(r => (!p || r.province === p) && (!c || r.category_name === c) && (!s || r.risk_status === s)
+    && (!q || String(r.municipality_name).toLowerCase().includes(q)));
+}
+
+function render() {
+  const rows = filtered();
+  const count = st => rows.filter(r => r.risk_status === st).length;
+  kTotal.textContent = rows.length;
+  kHealthy.textContent = count("Healthy");
+  kWatch.textContent = count("Watch");
+  kRisk.textContent = count("At risk");
+  const audited = rows.filter(r => r.audit_opinion_code);
+  kAudit.textContent = audited.length ? Math.round(100 * audited.filter(r => r.audit_opinion_code === "unqualified").length / audited.length) + "%" : "–";
+
+  const st = ["Healthy", "Watch", "At risk"];
+  charts.status.data.datasets[0].data = st.map(count);
+  charts.status.update();
+
+  const byProv = {};
+  rows.forEach(r => { if (r.risk_score == null) return; (byProv[r.province] ||= []).push(r.risk_score); });
+  const provs = Object.keys(byProv).map(p => [p, byProv[p].reduce((a, b) => a + b, 0) / byProv[p].length]).sort((a, b) => b[1] - a[1]);
+  charts.prov.data.labels = provs.map(p => p[0]);
+  charts.prov.data.datasets[0].data = provs.map(p => +p[1].toFixed(1));
+  charts.prov.data.datasets[0].backgroundColor = provs.map(p => bandColor(p[1]));
+  charts.prov.update();
+
+  rows.sort((a, b) => {
+    const x = a[sortKey], y = b[sortKey];
+    if (x == null) return 1; if (y == null) return -1;
+    return (x > y ? 1 : x < y ? -1 : 0) * sortDir;
+  });
+  tbody.innerHTML = rows.map(r => `<tr data-code="${esc(r.demarcation_code)}">
+    <td>${esc(r.municipality_name)}</td><td>${esc(r.province)}</td><td>${esc(r.financial_year_label)}</td>
+    <td class="num r-${r.current_ratio_rating || ""}">${fmt(r.current_ratio)}</td>
+    <td class="num r-${r.cash_coverage_rating || ""}">${fmt(r.cash_coverage_months, 1)}</td>
+    <td class="num r-${r.operating_margin_rating || ""}">${pct(r.operating_margin)}</td>
+    <td class="r-${r.audit_rating || ""}">${esc(r.audit_opinion || "No outcome yet")}</td>
+    <td class="num"><strong>${fmt(r.risk_score, 1)}</strong></td>
+    <td><span class="pill s-${String(r.risk_status).replace(" ", "-")}">${esc(r.risk_status)}</span></td></tr>`).join("");
+}
+
+function lineChart(canvas, label, norm) {
+  return new Chart(canvas, {
+    type: "line",
+    data: { labels: [], datasets: [
+      { label, data: [], borderColor: "#1F3A5F", backgroundColor: "#1F3A5F", tension: .2, pointRadius: 4 },
+      { label: "Norm", data: [], borderColor: "#D64545", borderDash: [5, 4], pointRadius: 0, borderWidth: 1.5 } ] },
+    options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { grace: "10%" } } },
+    norm
+  });
+}
+
+function showDetail(code) {
+  const rows = fact.filter(r => r.demarcation_code === code && (r.indicators_available ?? 0) > 0).sort((a, b) => a.financial_year - b.financial_year);
+  const latestRow = latest.find(r => r.demarcation_code === code);
+  if (!rows.length || !latestRow) return;
+  detail.style.display = "block";
+  dTitle.textContent = latestRow.municipality_name;
+  dMeta.innerHTML = `${esc(latestRow.province)} · ${esc(latestRow.category_name)} municipality · population ${latestRow.population ? Number(latestRow.population).toLocaleString() : "n/a"} ·
+    latest status <span class="pill s-${String(latestRow.risk_status).replace(" ", "-")}">${esc(latestRow.risk_status)}</span>`;
+  const labels = rows.map(r => r.financial_year_label);
+  [[charts.cr, "current_ratio", 1.5, 1], [charts.cash, "cash_coverage_months", 1, 1], [charts.margin, "operating_margin", 0, 100]].forEach(([ch, key, norm, mult]) => {
+    ch.data.labels = labels;
+    ch.data.datasets[0].data = rows.map(r => r[key] == null ? null : +(r[key] * mult).toFixed(2));
+    ch.data.datasets[1].data = labels.map(() => norm);
+    ch.update();
+  });
+  document.querySelectorAll("tbody tr").forEach(tr => tr.classList.toggle("selected", tr.dataset.code === code));
+  detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function init() {
+  try {
+    const [l, f, d] = await Promise.all([loadCsv("latest_scorecard.csv"), loadCsv("fact_municipal_health.csv"), loadCsv("dim_municipality.csv")]);
+    const dim = Object.fromEntries(d.map(r => [r.demarcation_code, r]));
+    latest = l.map(r => ({ ...r, province: dim[r.demarcation_code]?.province ?? "Unknown",
+      category_name: dim[r.demarcation_code]?.category_name ?? "", population: dim[r.demarcation_code]?.population }));
+    fact = f;
+    fetch(BASE + "run_metadata.json").then(r => r.json()).then(m => {
+      refreshed.textContent = "Data refreshed " + new Date(m.refreshed_at_utc).toLocaleDateString("en-ZA", { day: "numeric", month: "long", year: "numeric" }) + ".";
+    }).catch(() => {});
+  } catch (e) {
+    error.style.display = "block"; error.textContent = "Could not load the data: " + e; return;
+  }
+  [...new Set(latest.map(r => r.province))].sort().forEach(p => fProvince.add(new Option(p, p)));
+  [...new Set(latest.map(r => r.category_name).filter(Boolean))].sort().forEach(c => fCategory.add(new Option(c, c)));
+
+  Chart.defaults.font.family = getComputedStyle(document.body).fontFamily;
+  charts.status = new Chart(cStatus, { type: "doughnut",
+    data: { labels: ["Healthy", "Watch", "At risk"], datasets: [{ data: [0, 0, 0], backgroundColor: [COLORS.Healthy, COLORS.Watch, COLORS["At risk"]] }] },
+    options: { maintainAspectRatio: false, cutout: "60%", plugins: { legend: { position: "bottom" } } } });
+  charts.prov = new Chart(cProvince, { type: "bar",
+    data: { labels: [], datasets: [{ label: "Average risk score", data: [], backgroundColor: [] }] },
+    options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { min: 0, max: 100 } } } });
+  charts.cr = lineChart(dCR, "Current ratio");
+  charts.cash = lineChart(dCash, "Cash coverage (months)");
+  charts.margin = lineChart(dMargin, "Operating margin (%)");
+
+  [fProvince, fCategory, fStatus].forEach(el => el.addEventListener("change", render));
+  fSearch.addEventListener("input", render);
+  document.querySelectorAll("th[data-k]").forEach(th => th.addEventListener("click", () => {
+    const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : (k === "risk_score" ? -1 : 1); sortKey = k; render();
+  }));
+  tbody.addEventListener("click", e => { const tr = e.target.closest("tr"); if (tr) showDetail(tr.dataset.code); });
+  render();
+}
+init();
+</script>
+</body>
+</html>
