@@ -1,0 +1,59 @@
+// ============================================================
+// DAX measures for the SA Municipal Finance Health dashboard
+// Create these in a table called _Measures (Home > Enter data > name it _Measures).
+// Tables: fact_municipal_health, latest_scorecard, dim_municipality
+// ============================================================
+
+Municipalities Scored =
+DISTINCTCOUNT ( latest_scorecard[demarcation_code] )
+
+At Risk Count =
+CALCULATE ( [Municipalities Scored], latest_scorecard[risk_status] = "At risk" )
+
+Watch Count =
+CALCULATE ( [Municipalities Scored], latest_scorecard[risk_status] = "Watch" )
+
+Healthy Count =
+CALCULATE ( [Municipalities Scored], latest_scorecard[risk_status] = "Healthy" )
+
+% At Risk =
+DIVIDE ( [At Risk Count], [Municipalities Scored] )
+
+Avg Risk Score =
+AVERAGE ( latest_scorecard[risk_score] )
+
+Median Current Ratio =
+MEDIAN ( fact_municipal_health[current_ratio] )
+
+Median Cash Coverage (months) =
+MEDIAN ( fact_municipal_health[cash_coverage_months] )
+
+Clean Audits =
+CALCULATE (
+    COUNTROWS ( fact_municipal_health ),
+    fact_municipal_health[audit_opinion_code] = "unqualified"
+)
+
+% Clean Audits =
+DIVIDE (
+    [Clean Audits],
+    CALCULATE ( COUNTROWS ( fact_municipal_health ), NOT ISBLANK ( fact_municipal_health[audit_opinion_code] ) )
+)
+
+// Colour measure for conditional formatting (Format > Conditional formatting > Field value)
+Status Colour =
+SWITCH (
+    SELECTEDVALUE ( latest_scorecard[risk_status] ),
+    "Healthy", "#2E9E5B",
+    "Watch", "#F2A900",
+    "At risk", "#D64545",
+    "#9AA5B1"
+)
+
+Risk Score Colour =
+VAR s = AVERAGE ( latest_scorecard[risk_score] )
+RETURN
+    SWITCH ( TRUE (), ISBLANK ( s ), "#9AA5B1", s <= 25, "#2E9E5B", s <= 50, "#F2A900", "#D64545" )
+
+Data Refreshed =
+"Data refreshed monthly from National Treasury Municipal Money API"
