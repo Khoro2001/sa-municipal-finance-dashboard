@@ -17,21 +17,30 @@ YEARS = list(range(LATEST_YEAR - 4, LATEST_YEAR + 1))
 
 AMOUNT_TYPE = "AUDA"  # Audited Actual
 
-# Line items used from the Statement of Financial Position (financial_position_v2)
-FINANCIAL_POSITION_ITEMS = {
-    "0110": "current_assets",
-    "0120": "cash_and_equivalents",
-    "0320": "current_liabilities",
-}
+# ---------------------------------------------------------------------------
+# Line items
+# The API's item labels for subtotal rows don't line up with the codes that
+# actually hold the subtotals (e.g. for financial_position_v2, code 0320 holds
+# TOTAL ASSETS, not current liabilities). To stay robust we rebuild subtotals
+# from their component lines, which were verified against Cape Town's audited
+# statements (components sum exactly to the published totals).
+# ---------------------------------------------------------------------------
 
-# Line items used from the Statement of Financial Performance (incexp_v2)
-INCOME_EXPENDITURE_ITEMS = {
-    "2900": "total_revenue",
+# Statement of Financial Position (financial_position_v2)
+CASH_CODES = ["0120"]  # Cash and cash equivalents
+CURRENT_ASSET_CODES = ["0120", "0125", "0130", "0140", "0150", "0160", "0170", "0180"]
+CURRENT_LIABILITY_CODES = ["0330", "0340", "0350", "0360", "0370", "0380", "0390", "0400", "0410", "0420"]
+
+# Statement of Financial Performance (incexp_v2) - these totals are verified
+TOTAL_REVENUE_CODE = "2900"      # Total Revenue (excluding capital transfers and contributions)
+TOTAL_EXPENDITURE_CODE = "4400"  # Total Expenditure
+OPERATING_SURPLUS_CODE = "4500"  # Surplus/(Deficit)
+# Non-cash expenses excluded when calculating monthly cash costs
+NON_CASH_EXPENSE_CODES = {
     "3500": "debt_impairment",
     "3600": "depreciation",
-    "4400": "total_expenditure",
-    "4500": "operating_surplus",
+    "4000": "irrecoverable_debts_written_off",
 }
 
 REQUEST_TIMEOUT = 60
-PAGE_SIZE = 10000
+PAGE_SIZE = 5000

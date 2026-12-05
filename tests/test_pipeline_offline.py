@@ -27,13 +27,17 @@ def test_offline_pipeline(tmp_path, monkeypatch):
     }).to_csv(raw / "municipalities.csv", index=False)
 
     _items([
-        ["AAA", "Alpha", 2024, "0110", 300], ["AAA", "Alpha", 2024, "0120", 200], ["AAA", "Alpha", 2024, "0320", 100],
-        ["BBB", "Beta", 2024, "0110", 50], ["BBB", "Beta", 2024, "0120", 5], ["BBB", "Beta", 2024, "0320", 100],
+        # current assets = 0120 + 0130 ; current liabilities = 0380 + 0400
+        ["AAA", "Alpha", 2024, "0120", 200], ["AAA", "Alpha", 2024, "0130", 100],
+        ["AAA", "Alpha", 2024, "0380", 60], ["AAA", "Alpha", 2024, "0400", 40],
+        ["AAA", "Alpha", 2024, "0320", 999999],  # total assets: must NOT be read as liabilities
+        ["BBB", "Beta", 2024, "0120", 5], ["BBB", "Beta", 2024, "0130", 45],
+        ["BBB", "Beta", 2024, "0380", 100],
     ]).to_csv(raw / "financial_position.csv", index=False)
 
     _items([
         ["AAA", "Alpha", 2024, "2900", 1200], ["AAA", "Alpha", 2024, "4400", 1100], ["AAA", "Alpha", 2024, "4500", 100],
-        ["AAA", "Alpha", 2024, "3600", 0], ["AAA", "Alpha", 2024, "3500", 0],
+        ["AAA", "Alpha", 2024, "3600", 0],
         ["BBB", "Beta", 2024, "2900", 1000], ["BBB", "Beta", 2024, "4400", 1300], ["BBB", "Beta", 2024, "4500", -300],
     ]).to_csv(raw / "income_expenditure.csv", index=False)
 

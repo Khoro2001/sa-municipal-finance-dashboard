@@ -19,7 +19,8 @@
 | financial_year_label | Display label, e.g. `2023/24` |
 | municipality_name | Name from the API |
 | current_assets, cash_and_equivalents, current_liabilities | Statement of Financial Position line items (ZAR, audited) |
-| total_revenue, total_expenditure, depreciation, debt_impairment, operating_surplus | Statement of Financial Performance line items (ZAR, audited) |
+| total_revenue, total_expenditure, operating_surplus | Statement of Financial Performance totals (ZAR, audited) |
+| debt_impairment, depreciation, irrecoverable_debts_written_off, non_cash_expenses | Non-cash expenses, excluded from cash costs |
 | current_ratio | current_assets ÷ current_liabilities |
 | cash_coverage_months | cash ÷ monthly cash operating costs |
 | operating_margin | operating_surplus ÷ total_revenue (decimal; 0.05 = 5%) |

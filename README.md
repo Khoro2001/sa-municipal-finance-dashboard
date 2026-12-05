@@ -32,7 +32,10 @@ This dashboard turns hundreds of financial statements into one ranked, colour-co
   norms, combined into one 0–100 risk score with a traffic-light status.
 - **Star-schema data model:** a dimension table (municipalities) and fact tables
   (municipality × financial year), ready for BI tools.
-- **Tested code:** unit tests and an end-to-end pipeline test run before every refresh.
+- **Tested code:** unit tests, an end-to-end pipeline test, and a regression test against the City of
+  Cape Town's real 2022/23 audited statements run before every refresh.
+- **Data quality check:** found and worked around mislabelled subtotal codes in the source API
+  (see [methodology](docs/methodology.md#line-items-used)).
 - **Power BI dashboard:** overview, ranked risk table, and drill-through per municipality.
 
 ## 🏗️ Architecture

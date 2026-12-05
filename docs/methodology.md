@@ -17,12 +17,29 @@ healthy and which are at risk, using only public, audited data.
 Only **Audited Actual** (`AUDA`) amounts for full financial years are used.
 South African municipal financial years run **1 July – 30 June**; "2023/24" is stored as `financial_year = 2024`.
 
+## Line items used
+
+| Figure | API source |
+|---|---|
+| Cash | `financial_position_v2` item 0120 |
+| Current assets | Sum of `financial_position_v2` items 0120–0180 |
+| Current liabilities | Sum of `financial_position_v2` items 0330–0420 |
+| Total revenue / expenditure / surplus | `incexp_v2` items 2900 / 4400 / 4500 |
+| Non-cash expenses | `incexp_v2` items 3500, 3600, 4000 |
+
+**Data quality finding:** in `financial_position_v2` the labels of the subtotal rows don't
+match the codes that hold the subtotals. For example, code 0320 is labelled "Current
+liabilities" but contains **total assets**. Subtotals are also missing for some years. The
+pipeline therefore rebuilds current assets and current liabilities from their component lines.
+This was verified against the City of Cape Town's 2022/23 audited figures, where the
+components add up exactly to the published subtotals (see `tests/test_cape_town_2023.py`).
+
 ## Indicators
 
 | Indicator | Formula | Why it matters |
 |---|---|---|
 | **Current ratio** | Current assets ÷ Current liabilities | Can the municipality pay bills due within 12 months? |
-| **Cash coverage (months)** | Cash & equivalents ÷ (Monthly operating expenditure excl. depreciation and debt impairment) | How many months it could keep running on cash in the bank. Non-cash costs are excluded. |
+| **Cash coverage (months)** | Cash & equivalents ÷ (Monthly operating expenditure excl. depreciation, debt impairment and debts written off) | How many months it could keep running on cash in the bank. Non-cash costs are excluded. |
 | **Operating margin** | Operating surplus/(deficit) ÷ Total revenue | Is it spending more than it earns? |
 | **Audit outcome** | Auditor-General opinion | Quality and reliability of financial management. |
 

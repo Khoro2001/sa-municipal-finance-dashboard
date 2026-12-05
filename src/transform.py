@@ -9,10 +9,8 @@ from . import config
 KEY = ["demarcation_code", "financial_year"]
 
 
-def _tidy_line_items(raw: pd.DataFrame, items: dict[str, str]) -> pd.DataFrame:
-    """Long API output (one row per item) -> wide table (one row per municipality-year)."""
-    if raw.empty:
-        return pd.DataFrame(columns=KEY + ["municipality_name"] + list(items.values()))
+def _wide_items(raw: pd.DataFrame) -> pd.DataFrame:
+    """Long API output (one row per line item) -> one row per municipality-year, one column per item code."""
     df = raw.rename(columns={
         "demarcation.code": "demarcation_code",
         "demarcation.label": "municipality_name",
@@ -21,20 +19,39 @@ def _tidy_line_items(raw: pd.DataFrame, items: dict[str, str]) -> pd.DataFrame:
         "amount.sum": "amount",
     })
     df["item_code"] = df["item_code"].astype(str).str.zfill(4)
-    df["item"] = df["item_code"].map(items)
-    df = df.dropna(subset=["item"])
-    wide = df.pivot_table(index=KEY + ["municipality_name"], columns="item", values="amount", aggfunc="sum").reset_index()
+    wide = df.pivot_table(index=KEY + ["municipality_name"], columns="item_code", values="amount", aggfunc="sum")
     wide.columns.name = None
-    for col in items.values():
-        if col not in wide:
-            wide[col] = np.nan
-    return wide
+    return wide.reset_index()
+
+
+def _sum_codes(wide: pd.DataFrame, codes: list[str]) -> pd.Series:
+    present = [c for c in codes if c in wide.columns]
+    if not present:
+        return pd.Series(np.nan, index=wide.index)
+    return wide[present].sum(axis=1, min_count=1)
+
+
+def _code(wide: pd.DataFrame, code: str) -> pd.Series:
+    return wide[code] if code in wide.columns else pd.Series(np.nan, index=wide.index)
 
 
 def tidy_financials(fin_pos: pd.DataFrame, inc_exp: pd.DataFrame) -> pd.DataFrame:
-    fp = _tidy_line_items(fin_pos, config.FINANCIAL_POSITION_ITEMS)
-    ie = _tidy_line_items(inc_exp, config.INCOME_EXPENDITURE_ITEMS)
-    merged = fp.merge(ie, on=KEY, how="outer", suffixes=("", "_ie"))
+    fp = _wide_items(fin_pos)
+    fp_out = fp[KEY + ["municipality_name"]].copy()
+    fp_out["cash_and_equivalents"] = _sum_codes(fp, config.CASH_CODES)
+    fp_out["current_assets"] = _sum_codes(fp, config.CURRENT_ASSET_CODES)
+    fp_out["current_liabilities"] = _sum_codes(fp, config.CURRENT_LIABILITY_CODES)
+
+    ie = _wide_items(inc_exp)
+    ie_out = ie[KEY + ["municipality_name"]].copy()
+    ie_out["total_revenue"] = _code(ie, config.TOTAL_REVENUE_CODE)
+    ie_out["total_expenditure"] = _code(ie, config.TOTAL_EXPENDITURE_CODE)
+    ie_out["operating_surplus"] = _code(ie, config.OPERATING_SURPLUS_CODE)
+    for code, name in config.NON_CASH_EXPENSE_CODES.items():
+        ie_out[name] = _code(ie, code)
+    ie_out["non_cash_expenses"] = _sum_codes(ie, list(config.NON_CASH_EXPENSE_CODES))
+
+    merged = fp_out.merge(ie_out, on=KEY, how="outer", suffixes=("", "_ie"))
     merged["municipality_name"] = merged["municipality_name"].fillna(merged.pop("municipality_name_ie"))
     merged["financial_year"] = merged["financial_year"].astype(int)
     return merged
@@ -51,10 +68,8 @@ def add_indicators(df: pd.DataFrame) -> pd.DataFrame:
     # Liquidity: can current assets cover bills due within 12 months?
     df["current_ratio"] = _safe_div(df["current_assets"], df["current_liabilities"])
     # Cash coverage: months of operating costs covered by cash on hand.
-    # Non-cash items (depreciation, debt impairment) are excluded from costs.
-    monthly_cash_costs = (
-        df["total_expenditure"] - df["depreciation"].fillna(0) - df["debt_impairment"].fillna(0)
-    ) / 12
+    # Non-cash items (depreciation, debt impairment, debts written off) are excluded.
+    monthly_cash_costs = (df["total_expenditure"] - df["non_cash_expenses"].fillna(0)) / 12
     df["cash_coverage_months"] = _safe_div(df["cash_and_equivalents"], monthly_cash_costs)
     # Operating margin: surplus or deficit as a share of revenue.
     df["operating_margin"] = _safe_div(df["operating_surplus"], df["total_revenue"])
