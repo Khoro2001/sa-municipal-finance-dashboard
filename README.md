@@ -129,11 +129,13 @@ sa-municipal-finance-dashboard/
 ├── tests/               # Unit tests + end-to-end pipeline test (pytest)
 ├── data/
 │   ├── raw/             # Untouched API responses
-│   └── processed/       # Clean star-schema tables for Power BI
+│   └── processed/       # Clean star-schema tables (feed the dashboards)
 ├── powerbi/
 │   ├── measures.dax     # DAX measures used in the report
 │   └── theme.json       # Report colour theme
 └── docs/
+    ├── index.html             # Live web dashboard (GitHub Pages)
+    ├── images/                # Dashboard screenshots
     ├── methodology.md         # How indicators and scores are calculated
     ├── data_dictionary.md     # Every column explained
     └── powerbi_build_guide.md # Step-by-step dashboard build
