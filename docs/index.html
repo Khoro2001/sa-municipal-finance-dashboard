@@ -3,9 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com" data-theme>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-theme>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" data-theme>
 <title>SA Municipal Finance Health Dashboard</title>
 <meta name="description" content="Financial health scorecard for South African municipalities, built from National Treasury's Municipal Money data.">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script id="chart-theme">if (window.Chart) { Chart.defaults.font.family = "Overpass, system-ui, sans-serif"; Chart.defaults.color = "#3A4148"; Chart.defaults.borderColor = "rgba(30,40,50,.10)"; }</script>
 <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
 <style>
   :root {
@@ -71,6 +75,26 @@
     .big, #pill { flex: none; min-width: auto; }
     .status, #verdict, .verdict { flex-wrap: wrap; }
   }
+</style>
+<style id="theme">
+  :root { --navy:#0B5D36; --ink:#1E2326; --muted:#5A646B; --line:#D3D8DB; --bg:#E9ECEE;
+          --green:#138A43; --amber:#E0A100; --red:#C8102E; }
+  body { font-family:Overpass, system-ui, sans-serif; }
+  header { background:#0B5D36; margin:18px auto 0; max-width:1232px; border-radius:14px; padding:30px 34px 26px;
+           border:4px solid #fff; outline:2px solid #0B5D36; color:#fff; }
+  header h1 { font-weight:800; font-size:clamp(26px, 4.4vw, 44px); line-height:1.05; letter-spacing:-.005em; }
+  header p { color:#D7EBDD; font-size:15px; margin-top:10px; }
+  .kpi { border:3px solid #1E2326; border-radius:10px; background:#fff; position:relative; }
+  .kpi .label { text-transform:none; letter-spacing:0; font-weight:700; color:#1E2326; font-size:13px; }
+  .kpi .value { font-weight:800; font-size:34px; }
+  .kpi.green { border-color:var(--green); } .kpi.amber { border-color:var(--amber); } .kpi.red { border-color:var(--red); }
+  .kpi.green::after, .kpi.amber::after, .kpi.red::after { content:""; position:absolute; top:14px; right:14px; width:16px; height:16px; border-radius:50%; }
+  .kpi.green::after { background:var(--green); } .kpi.amber::after { background:var(--amber); } .kpi.red::after { background:var(--red); }
+  .card { border:2px solid #CBD1D5; border-radius:10px; }
+  .card h2 { font-weight:800; font-size:18px; color:#1E2326; }
+  select, input[type=search] { border:2px solid #9AA3A9; border-radius:8px; }
+  th { color:#1E2326; }
+  @media (max-width:760px) { header { margin:10px 10px 0; padding:22px 18px 18px; } }
 </style>
 </head>
 <body>
